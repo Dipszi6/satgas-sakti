@@ -1,0 +1,15 @@
+<?php
+
+return [
+    'kategori' => [
+        'Kekerasan seksual',
+        'Pelecehan seksual verbal',
+        'Pelecehan seksual fisik',
+        'Perundungan',
+        'Diskriminasi',
+        'Kekerasan berbasis daring',
+        'Lainnya',
+    ],
+
+    'quick_exit_url' => env('QUICK_EXIT_URL', 'https://www.google.com'),
+];

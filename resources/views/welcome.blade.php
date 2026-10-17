@@ -65,15 +65,9 @@
     ];
 @endphp
 
-{{--
-Ukuran desain: 1440 x 1860
-Navbar 94 | Hero 356 | Layanan 394 | Chatbot 313 | Informasi 492 | Footer 211
-Konten dibatasi lebar 1116px (margin kiri-kanan 162px pada layar 1440px).
---}}
-
 <body class="mx-auto max-w-[1440px] bg-white text-[#1f2d2b] antialiased">
 
-    {{-- ===================== NAVBAR (94px) ===================== --}}
+    {{-- Navbar --}}
     <header class="bg-white">
         <nav class="flex items-center justify-between px-6 py-5 lg:h-[94px] lg:px-[62px] lg:py-0">
             <a href="{{ url('/') }}" class="text-[24px] font-semibold text-[#17665E]">Satgas Sakti</a>
@@ -104,7 +98,7 @@ Konten dibatasi lebar 1116px (margin kiri-kanan 162px pada layar 1440px).
                         Login
                     </a>
                 @endif
-                <a href="{{ url('/laporan/buat') }}"
+                <a href="{{ route('laporan.create') }}"
                     class="flex h-[43px] w-[158px] items-center justify-center rounded-md bg-[#17665E] text-[15px] font-medium text-white transition hover:bg-[#0f4f49]">
                     Buat Laporan
                 </a>
@@ -113,7 +107,7 @@ Konten dibatasi lebar 1116px (margin kiri-kanan 162px pada layar 1440px).
     </header>
 
     <main>
-        {{-- ===================== HERO (356px) ===================== --}}
+        {{--  HERO  --}}
         <section class="bg-[#E4F1EE] lg:h-[356px]">
             <div
                 class="mx-auto flex h-full max-w-[1116px] flex-col items-center justify-between gap-8 px-6 py-12 lg:flex-row lg:items-end lg:px-0 lg:py-0">
@@ -127,7 +121,7 @@ Konten dibatasi lebar 1116px (margin kiri-kanan 162px pada layar 1440px).
                         pendampingan, serta Chatbot Informasi AI
                     </p>
                     <div class="mt-7 flex gap-4">
-                        <a href="{{ url('/laporan/buat') }}"
+                        <a href="{{ route('laporan.create') }}"
                             class="flex h-[47px] w-[166px] items-center justify-center rounded-md bg-[#17665E] text-[15px] font-medium text-white transition hover:bg-[#0f4f49]">
                             Buat Laporan
                         </a>
@@ -138,7 +132,7 @@ Konten dibatasi lebar 1116px (margin kiri-kanan 162px pada layar 1440px).
                     </div>
                 </div>
 
-                {{-- Ilustrasi hero: simpan di public/images/hero-ilustrasi.png (lebar sekitar 520px) --}}
+                {{-- Ilustrasi hero --}}
                 <img src="{{ asset('images/hero-ilustrasi.png') }}" alt="Ilustrasi pendampingan korban"
                     class="h-auto w-full max-w-[520px] object-contain object-bottom lg:h-[290px] lg:w-[520px] lg:mr-[10px]">
             </div>
