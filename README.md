@@ -1,155 +1,302 @@
-# 🛡️ Satgas Sakti - Portal Pelaporan & Pendampingan PPKS
+# 🛡️ Satgas Sakti — Portal Pelaporan & Pendampingan PPKS
 
-**Satgas Sakti** adalah Portal Pelaporan dan Pendampingan Pencegahan dan Penanganan Kekerasan Seksual (PPKS) di lingkungan perguruan tinggi berbasis framework **Laravel 13** yang diintegrasikan dengan kecerdasan buatan (**Artificial Intelligence / AI Gemini**)[cite: 1].
+**Satgas Sakti** merupakan rancangan aplikasi web untuk mendukung pelaporan, pemantauan, dan pendampingan terkait pencegahan dan penanganan kekerasan seksual di lingkungan perguruan tinggi. Aplikasi ini dikembangkan menggunakan **Laravel 13** dan dirancang untuk mengintegrasikan layanan informasi berbasis kecerdasan buatan (Artificial Intelligence/AI) melalui **Google Gemini API**.
 
-Aplikasi ini dikembangkan untuk menyediakan mekanisme pelaporan yang terstruktur, aman, dan dapat dilakukan secara anonim maupun terautentikasi, dilengkapi pelacakan status (Ticket ID & PIN), permohonan pendampingan, serta Chatbot Informasi AI berbasis Knowledge Base terverifikasi[cite: 1].
+Satgas Sakti bertujuan menyediakan mekanisme pelaporan yang terstruktur, mendukung pilihan pelaporan anonim, memfasilitasi pemantauan perkembangan laporan menggunakan Ticket ID dan PIN, serta menyediakan chatbot informasi yang memanfaatkan Knowledge Base terverifikasi.
+
+> **Status proyek:** Tahap perencanaan dan pengembangan. Ketersediaan fitur, integrasi layanan, dan penerapan mekanisme keamanan perlu disesuaikan dengan implementasi aktual aplikasi.
 
 ---
 
-## 📌 Latar Belakang & Regulasi
+## 📌 Latar Belakang dan Regulasi
 
-Kekerasan seksual di lingkungan perguruan tinggi menghadapi berbagai tantangan, seperti stigma, keterbatasan sumber daya, lambatnya respons institusi, dan ketimpangan relasi kuasa[cite: 1]. Berdasarkan data Kemendikbud/Komnas Perempuan (2024), terdapat 284 kasus kekerasan di perguruan tinggi (2021–Februari 2024), dengan 128 di antaranya merupakan kekerasan seksual[cite: 1].
+Kekerasan seksual di lingkungan perguruan tinggi merupakan persoalan yang membutuhkan mekanisme pencegahan, pelaporan, penanganan, dan pendampingan yang terstruktur. Hambatan seperti stigma, ketimpangan relasi kuasa, dan kekhawatiran terhadap kerahasiaan dapat memengaruhi keberanian korban atau pelapor untuk mencari bantuan.
 
-Sistem ini dikembangkan mengacu pada:
-* **Permendikbudristek Nomor 55 Tahun 2024** tentang Pencegahan dan Penanganan Kekerasan di Lingkungan Perguruan Tinggi[cite: 1].
-* **UU No. 27 Tahun 2022** tentang Pelindungan Data Pribadi (UU PDP)[cite: 1].
+Satgas Sakti dirancang sebagai portal pendukung yang memudahkan penyampaian laporan, pemantauan proses penanganan, serta akses terhadap informasi dan layanan pendampingan.
+
+Pengembangan sistem mengacu pada regulasi yang relevan, antara lain:
+
+- **Permendikbudristek Nomor 55 Tahun 2024** tentang Pencegahan dan Penanganan Kekerasan di Lingkungan Perguruan Tinggi.
+- **Undang-Undang Nomor 27 Tahun 2022** tentang Pelindungan Data Pribadi.
+
+Penerapan ketentuan tersebut perlu disesuaikan dengan kebutuhan institusi, kebijakan yang berlaku, serta hasil evaluasi keamanan sistem.
 
 ---
 
 ## ✨ Fitur Utama
 
-### 🏢 1. Pelapor / Mahasiswa (Pengguna Publik & Terautentikasi)
-* **Pelaporan Fleksibel:** Mengirimkan laporan secara Anonim (tanpa akun) atau Terautentikasi (menggunakan akun mahasiswa terverifikasi)[cite: 1].
-* **Pelacakan Anonim:** Memantau perkembangan laporan menggunakan Ticket ID (16 karakter alfanumerik) & PIN (6 digit)[cite: 1].
-* **Komunikasi Dua Arah:** Saluran interaksi rahasia antara pelapor anonim dan Tim Satgas PPKS[cite: 1].
-* **Permohonan Pendampingan:** Pengajuan bantuan psikologis, hukum, atau administrasi[cite: 1].
-* **Lampiran Bukti:** Pengunggahan berkas bukti (JPG, PNG, PDF maks. 5MB) dengan enkripsi privat[cite: 1].
-* **Chatbot Informasi AI:** Asisten AI cerdas untuk konsultasi alur PPKS dan hak-hak pelapor[cite: 1].
-* **Quick Exit:** Tombol darurat di halaman publik untuk mengalihkan tampilan ke situs netral dalam < 0,5 detik[cite: 1].
+### 1. Pelapor dan Pengguna Publik
 
-### 🛡️ 2. Tim Satgas PPKS (Petugas Lapangan / Admin Operasional)
-* **Manajemen Laporan:** Memproses dan mengubah status laporan melalui tahapan: **Diterima ➔ Perlu Dilengkapi ➔ Terverifikasi ➔ Investigasi ➔ Tindak Lanjut ➔ Selesai**[cite: 1].
-* **Penentuan Urgensi:** Pengaturan tingkat prioritas kasus (Rendah, Sedang, Tinggi)[cite: 1].
-* **Case Notes:** Catatan internal investigasi rahasia[cite: 1].
-* **Kelola Knowledge Base:** Membuat, mengubah, memublikasikan, dan mengarsipkan artikel edukasi yang menjadi sumber pengetahuan Chatbot AI[cite: 1].
+- **Pelaporan Anonim:** Rancangan formulir pelaporan yang memungkinkan pengguna menyampaikan laporan tanpa membuat akun.
+- **Pelacakan Laporan:** Pemantauan perkembangan laporan menggunakan Ticket ID dan PIN.
+- **Komunikasi Dua Arah:** Fasilitas komunikasi antara pelapor dan petugas untuk mendukung proses penanganan.
+- **Permohonan Pendampingan:** Pengajuan kebutuhan pendampingan psikologis, hukum, atau administratif.
+- **Lampiran Bukti:** Dukungan unggah dokumen atau gambar sebagai bukti pendukung sesuai ketentuan sistem.
+- **Chatbot Informasi AI:** Asisten informasi mengenai prosedur pelaporan, pencegahan, penanganan, dan layanan pendampingan.
+- **Quick Exit:** Rancangan fitur untuk mengalihkan tampilan halaman secara cepat demi membantu pengguna menjaga privasi saat menggunakan portal.
 
-### 👑 3. Ketua Satgas / Pimpinan Kampus (Super Admin / Eksekutif)
-* **Dashboard Eksekutif:** Visualisasi statistik agregat, grafik tren kasus, dan distribusi status penanganan[cite: 1].
-* **Audit Log System:** Memantau rekam jejak aktivitas operasional pengguna/petugas dalam mengakses data sensitif[cite: 1].
-* **Manajemen Akun:** Mengelola kredensial dan hak akses petugas/konselor (*Least Privilege Principle*)[cite: 1].
+### 2. Petugas Satgas PPKS
+
+- **Manajemen Laporan:** Melihat, memverifikasi, dan memperbarui status laporan sesuai kewenangan.
+- **Alur Penanganan:** Pengelolaan laporan melalui tahapan:
+  
+  `Diterima → Perlu Dilengkapi → Terverifikasi → Investigasi → Tindak Lanjut → Selesai`
+
+- **Pengelolaan Prioritas:** Pengelompokan laporan berdasarkan tingkat urgensi.
+- **Catatan Internal:** Penyimpanan catatan penanganan yang hanya dapat diakses oleh pihak berwenang.
+- **Pengelolaan Knowledge Base:** Pembuatan, penyuntingan, publikasi, dan pengarsipan artikel informasi yang menjadi sumber chatbot.
+
+### 3. Ketua Satgas
+
+- **Dashboard Monitoring:** Penyajian ringkasan statistik dan perkembangan penanganan laporan.
+- **Pemantauan Aktivitas:** Akses terhadap rekam jejak aktivitas yang relevan untuk pengawasan dan akuntabilitas.
+- **Pengelolaan Akses:** Pengaturan akun dan kewenangan petugas sesuai prinsip *Least Privilege*.
+- **Evaluasi Penanganan:** Pemantauan distribusi status laporan untuk membantu evaluasi operasional.
+
+**Ketentuan akses:** Petugas dan Ketua Satgas harus masuk melalui halaman login sebelum mengakses dashboard masing-masing. Pembuatan akun internal dilakukan oleh administrator atau pihak berwenang, bukan melalui registrasi publik.
 
 ---
 
-## 🤖 Arsitektur & Alur AI Chatbot Guardrails
+## 🤖 Arsitektur dan Alur AI Chatbot
 
-Chatbot AI diintegrasikan menggunakan **Google Gemini API** dengan batasan keamanan ketat (*Guardrails*)[cite: 1]:
+Chatbot Satgas Sakti dirancang menggunakan Google Gemini API dengan pendekatan *Knowledge Base Grounding* dan mekanisme pengamanan (*guardrails*) untuk membantu memberikan informasi yang relevan.
 
-```text
-[Input Pertanyaan] ➔ [Cek Kondisi Darurat?]
-                         │
-        ┌────────────────┴────────────────┐
-     (  Ya  )                           (Tidak)
-        │                                 │
- [Tampilkan Pesan Darurat        [Cari Artikel Relevan di]
-  + Kontak Satgas Langsung]      [   Knowledge Base      ]
-                                          │
-                                 [Penyamaran Data Pribadi]
-                                 (Email, NIM, No HP -> ***)
-                                          │
-                                 [Kirim ke Gemini API]
-                                          │
-                         ┌────────────────┴────────────────┐
-                      (Sukses)                          (Gagal)
-                         │                                 │
-                 [Respons AI + Sumber]            [Respons Cadangan/Fallback]
-```[cite: 1]
+```mermaid
+flowchart TD
+    A["Pengguna mengirim pertanyaan"] --> B{"Indikasi kondisi darurat?"}
 
-* **Safety Guardrails:** Chatbot tidak pernah memberikan vonis hukum formal atau diagnosis psikologis[cite: 1]. Jika terdeteksi kata kunci darurat, AI langsung dihentikan dan menyajikan kontak darurat Satgas PPKS[cite: 1].
+    B -- Ya --> C["Tampilkan informasi keselamatan dan kontak Satgas"]
+    B -- Tidak --> D["Cari artikel relevan di Knowledge Base"]
+
+    D --> E["Samarkan data pribadi yang terdeteksi"]
+    E --> F["Kirim pertanyaan dan konteks ke Gemini API"]
+
+    F --> G{"Respons API berhasil?"}
+
+    G -- Ya --> H["Tampilkan jawaban dan sumber informasi"]
+    G -- Tidak --> I["Tampilkan respons cadangan"]
+
+    C --> J["Selesai"]
+    H --> J
+    I --> J
+```
+
+### Prinsip Pengamanan Chatbot
+
+- **Penanganan Kondisi Darurat:** Jika indikator kondisi darurat terdeteksi, sistem dirancang untuk memprioritaskan informasi keselamatan dan kontak Satgas tanpa memanggil Gemini API.
+- **Knowledge Base Terverifikasi:** Konteks jawaban bersumber dari artikel informasi yang telah ditinjau dan dipublikasikan.
+- **Penyamaran Data Pribadi:** Pola data yang dapat dikenali, seperti alamat email, nomor telepon, dan NIM, dirancang untuk disamarkan sebelum pertanyaan dikirim ke layanan AI.
+- **Respons Cadangan:** Sistem menyediakan informasi alternatif apabila layanan AI gagal atau tidak tersedia.
+- **Batasan Jawaban:** Chatbot berfungsi sebagai sumber informasi awal, bukan pengganti pendampingan profesional, penilaian psikologis, atau keputusan hukum formal.
+
+Penyamaran berbasis pola tidak menjamin semua informasi pribadi terdeteksi. Oleh karena itu, pengguna perlu diingatkan untuk tidak memasukkan informasi identitas sensitif ke dalam percakapan chatbot.
 
 ---
 
 ## 🛠️ Tech Stack
 
-| Lapisan | Teknologi |
-| :--- | :--- |
-| **Framework Backend** | Laravel 13 (PHP 8.2+)[cite: 1] |
-| **Autentikasi** | Laravel Breeze (v2.4.2+)[cite: 1] |
-| **Frontend** | Blade Templates, Tailwind CSS, JavaScript[cite: 1] |
-| **Database** | MySQL 8.0+[cite: 1] |
-| **Storage & Security** | Laravel Filesystem (Private Storage), Enkripsi AES-256 (Bukti Laporan), Bcrypt Cost 10 (Password/PIN)[cite: 1] |
-| **Layanan AI** | Google Gemini API Integration[cite: 1] |
-| **Local Environment** | Laragon / Docker[cite: 1] |
+| Lapisan | Teknologi | Kegunaan |
+|---|---|---|
+| Backend | Laravel 13 | Logika aplikasi, routing, controller, dan pengelolaan proses bisnis |
+| Bahasa Backend | PHP 8.3+ | Implementasi logika aplikasi |
+| Frontend | Blade Templates | Penyajian halaman aplikasi |
+| Styling | Tailwind CSS | Pengaturan tampilan antarmuka |
+| Interaktivitas | JavaScript | Interaksi dinamis pada halaman |
+| Database | MySQL | Penyimpanan data pengguna, laporan, dan informasi pendukung |
+| Autentikasi | Laravel Breeze, jika digunakan pada implementasi | Fondasi autentikasi pengguna |
+| Penyimpanan Berkas | Laravel Filesystem | Pengelolaan berkas unggahan |
+| Layanan AI | Google Gemini API | Pemrosesan pertanyaan chatbot |
+| Lingkungan Lokal | Laragon | Menjalankan lingkungan pengembangan lokal |
+| Version Control | Git dan GitHub | Pengelolaan versi kode sumber |
+
+Versi paket, konfigurasi keamanan, dan status integrasi mengikuti implementasi aktual dalam repositori.
 
 ---
 
-## 🔒 Keamanan & Privasi (Security & Privacy)
+## 🔒 Keamanan dan Privasi
 
-* **Anonimitas Mutlak:** Log server & database tidak menyimpan Alamat IP, User-Agent, maupun lokasi perangkat pelapor anonim[cite: 1].
-* **Role-Based Access Control (RBAC):** Restriksi akses berbasis peran sesuai prinsip *Least Privilege*[cite: 1].
-* **Brute-force Protection:** Pembatasan percobaan PIN pelacakan (maksimal 5x percobaan berturut-turut sebelum dikunci sementara)[cite: 1].
-* **Validasi Domain Email Kampus:** Registrasi akun mahasiswa hanya diizinkan menggunakan domain email resmi kampus terverifikasi[cite: 1].
+Satgas Sakti dirancang dengan memperhatikan kerahasiaan informasi pelapor dan pembatasan akses terhadap data sensitif.
+
+Prinsip keamanan yang menjadi bagian dari rancangan meliputi:
+
+- **Role-Based Access Control (RBAC):** Pembatasan akses berdasarkan peran dan kewenangan pengguna.
+- **Least Privilege:** Setiap akun hanya memperoleh hak akses yang diperlukan untuk menjalankan tugasnya.
+- **Perlindungan Data Pelaporan:** Pembatasan akses terhadap identitas pelapor, isi laporan, catatan internal, dan lampiran.
+- **Perlindungan Akses Pelacakan:** Pembatasan percobaan PIN dan mekanisme penguncian sementara untuk mengurangi risiko percobaan akses berulang.
+- **Validasi Input:** Pemeriksaan data yang diterima dari formulir dan berkas yang diunggah.
+- **Audit Log:** Pencatatan aktivitas penting untuk mendukung pengawasan dan akuntabilitas.
+- **Perlindungan Kredensial:** Penyimpanan kata sandi menggunakan mekanisme hashing yang sesuai dengan framework.
+- **Pengelolaan Rahasia Aplikasi:** Penyimpanan kunci API dan konfigurasi sensitif melalui environment variables, bukan di repositori publik.
+
+Perlu diperhatikan bahwa pelaporan anonim tidak otomatis menjamin anonimitas mutlak. Log server, layanan infrastruktur, dan mekanisme operasional lainnya perlu dievaluasi agar tidak mengungkap identitas pelapor secara tidak semestinya.
+
+Seluruh mekanisme keamanan tersebut perlu diterapkan dan diuji sebelum aplikasi digunakan untuk menangani laporan nyata.
 
 ---
 
-## 🚀 Cara Instalasi Lokal
+## 🚀 Instalasi dan Konfigurasi Lokal
 
 ### Prasyarat
-* PHP >= 8.2[cite: 1]
-* Composer[cite: 1]
-* Node.js & NPM[cite: 1]
-* MySQL Database[cite: 1]
 
-### Langkah-langkah
+Pastikan perangkat pengembangan telah memiliki:
 
-1. **Clone Repositori**
-   ```bash
-   git clone [https://github.com/Dipszi6/satgas-sakti.git](https://github.com/Dipszi6/satgas-sakti.git)
-   cd satgas-sakti
-   ```[cite: 1]
+- PHP 8.3 atau versi yang memenuhi persyaratan Laravel 13.
+- Composer.
+- Node.js dan NPM.
+- MySQL.
+- Git.
+- Laragon atau lingkungan pengembangan lain yang kompatibel.
 
-2. **Instal Dependensi PHP & Node.js**
-   ```bash
-   composer install
-   npm install
-   ```[cite: 1]
+### 1. Clone Repositori
 
-3. **Konfigurasi Environment (`.env`)**
-   ```bash
-   cp .env.example .env
-   php artisan key:generate
-   ```[cite: 1]
+```bash
+git clone https://github.com/Dipszi6/satgas-sakti.git
+cd satgas-sakti
+```
 
-   Atur konfigurasi database dan API Key Gemini pada file `.env`:
-   ```env
-   DB_DATABASE=satgas_sakti
-   DB_USERNAME=root
-   DB_PASSWORD=
+### 2. Instal Dependensi
 
-   GEMINI_API_KEY=your_gemini_api_key_here
-   ```[cite: 1]
+```bash
+composer install
+npm install
+```
 
-4. **Jalankan Migrasi & Seeder Database**
-   ```bash
-   php artisan migrate --seed
-   ```[cite: 1]
+### 3. Konfigurasi Environment
 
-5. **Jalankan Server Pengembangan**
-   ```bash
-   # Terminal 1
-   npm run dev
+Salin berkas konfigurasi contoh menjadi `.env`.
 
-   # Terminal 2
-   php artisan serve
-   ```[cite: 1]
+Pada Windows Command Prompt:
 
-   Akses aplikasi melalui browser di `http://localhost:8000`[cite: 1].
+```bat
+copy .env.example .env
+```
+
+Kemudian buat application key:
+
+```bash
+php artisan key:generate
+```
+
+### 4. Konfigurasi Database
+
+Buat database MySQL bernama `satgas_sakti`, kemudian sesuaikan konfigurasi dalam `.env`.
+
+```env
+APP_NAME="Satgas Sakti"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=satgas_sakti
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+Sesuaikan nama pengguna dan kata sandi dengan konfigurasi MySQL pada perangkat masing-masing.
+
+### 5. Konfigurasi Gemini API
+
+Jika integrasi Gemini sudah tersedia dalam kode aplikasi, tambahkan kunci API melalui `.env` menggunakan nama variabel yang dibaca oleh implementasi.
+
+Contoh jika aplikasi menggunakan `GEMINI_API_KEY`:
+
+```env
+GEMINI_API_KEY=isi_dengan_api_key_anda
+```
+
+Pastikan nama variabel tersebut sesuai dengan kode integrasi. Jangan mengunggah API key ke GitHub.
+
+### 6. Migrasi Database
+
+Jalankan migrasi:
+
+```bash
+php artisan migrate
+```
+
+Jika repositori telah menyediakan seeder yang diperlukan, jalankan:
+
+```bash
+php artisan db:seed
+```
+
+Alternatifnya, `php artisan migrate --seed` dapat digunakan apabila seeder sudah tersedia dan siap dijalankan.
+
+### 7. Jalankan Aplikasi
+
+Buka dua terminal pada direktori proyek.
+
+**Terminal 1 — Frontend assets**
+
+```bash
+npm run dev
+```
+
+**Terminal 2 — Laravel development server**
+
+```bash
+php artisan serve
+```
+
+Buka aplikasi melalui:
+
+http://localhost:8000
+
+> **Catatan:** Langkah instalasi di atas merupakan panduan dasar. Pastikan dependensi, migrasi, seeder, variabel environment, dan integrasi API sudah tersedia dalam repositori sebelum menjalankan aplikasi secara menyeluruh.
 
 ---
 
-## 📄 Lisensi & Kredit
+## 📂 Gambaran Struktur Aplikasi
 
-** Pradipa Amanta / [https://github.com/Dipszi6/satgas-sakti] **
+Berikut gambaran umum struktur proyek Laravel yang dituju:
 
-Proyek ini dikembangkan sebagai **Proyek Berbasis Masalah (Problem-Based Project)** Mata Kuliah **Pemrograman Framework**, Program Studi S1 Informatika, Fakultas Teknik dan Ilmu Komputer, Universitas Pancasakti Tegal[cite: 1].
+```text
+satgas-sakti/
+├── app/
+│   ├── Http/
+│   │   └── Controllers/
+│   └── Models/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   ├── css/
+│   ├── js/
+│   └── views/
+├── routes/
+│   └── web.php
+├── storage/
+├── tests/
+├── .env.example
+├── composer.json
+├── package.json
+└── README.md
+```
 
-**Dosen Pengampu:** Gunawan Raharjo, S.Kom., M.Kom.[cite: 1]
+Struktur tersebut merupakan gambaran umum dan dapat berkembang mengikuti kebutuhan implementasi Satgas Sakti.
+
+---
+
+## 👨‍💻 Pengembang dan Kredit
+
+**Pengembang:** Pradipa Amanta
+
+**Repositori:** [Dipszi6/satgas-sakti](https://github.com/Dipszi6/satgas-sakti)
+
+**Mata Kuliah:** Pemrograman Framework  
+**Program Studi:** S1 Informatika  
+**Fakultas:** Teknik dan Ilmu Komputer  
+**Universitas:** Universitas Pancasakti Tegal
+
+**Dosen Pengampu:** Gunawan Raharjo, S.Kom., M.Kom.
+
+Proyek ini dikembangkan sebagai bagian dari kegiatan akademik berbasis pemecahan masalah (*Problem-Based Project*).
+
+---
+
+## 📄 Lisensi
+
+Lisensi proyek belum ditentukan. Penggunaan, modifikasi, dan distribusi kode sumber mengikuti ketentuan yang ditetapkan oleh pemilik repositori hingga berkas lisensi resmi ditambahkan.
