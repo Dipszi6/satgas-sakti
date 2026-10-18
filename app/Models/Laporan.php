@@ -31,6 +31,24 @@ class Laporan extends Model
         'selesai' => [],
     ];
 
+    public const LABEL = [
+        'diterima' => 'Diterima',
+        'perlu_dilengkapi' => 'Perlu Dilengkapi',
+        'terverifikasi' => 'Terverifikasi',
+        'investigasi' => 'Dalam Penanganan',
+        'tindak_lanjut' => 'Tindak Lanjut',
+        'selesai' => 'Selesai',
+    ];
+
+    public const TAHAP = [
+        'diterima' => [1, null],
+        'perlu_dilengkapi' => [1, 2],
+        'terverifikasi' => [2, null],
+        'investigasi' => [2, 3],
+        'tindak_lanjut' => [3, 4],
+        'selesai' => [4, null],
+    ];
+
     protected $fillable = [
         'is_anonim',
         'kontak_nama',
@@ -83,6 +101,11 @@ class Laporan extends Model
     public function bisaPindahKe(string $statusBaru): bool
     {
         return in_array($statusBaru, self::TRANSISI[$this->status] ?? [], true);
+    }
+
+    public function labelStatus(): string
+    {
+        return self::LABEL[$this->status] ?? ucfirst($this->status);
     }
 
     public function petugas(): BelongsTo

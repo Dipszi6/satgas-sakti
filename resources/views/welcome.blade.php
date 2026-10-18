@@ -68,43 +68,7 @@
 <body class="mx-auto max-w-[1440px] bg-white text-[#1f2d2b] antialiased">
 
     {{-- Navbar --}}
-    <header class="bg-white">
-        <nav class="flex items-center justify-between px-6 py-5 lg:h-[94px] lg:px-[62px] lg:py-0">
-            <a href="{{ url('/') }}" class="text-[24px] font-semibold text-[#17665E]">Satgas Sakti</a>
-
-            <ul class="hidden items-center gap-10 text-[16px] lg:flex">
-                <li>
-                    <a href="{{ url('/') }}" class="relative inline-block pb-1 font-medium text-[#17665E]">
-                        Beranda
-                        <span class="absolute bottom-0 left-0 h-[3px] w-full rounded-full bg-[#17665E]"></span>
-                    </a>
-                </li>
-                <li><a href="#layanan" class="hover:text-[#17665E]">Layanan</a></li>
-                <li><a href="#informasi" class="hover:text-[#17665E]">Informasi</a></li>
-                <li><a href="#faq" class="hover:text-[#17665E]">FAQ</a></li>
-            </ul>
-
-            <div class="flex items-center gap-4">
-                <button type="button" aria-label="Cari" class="mr-2 text-[#1f2d2b] hover:text-[#17665E]">
-                    <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                        stroke-linecap="round">
-                        <circle cx="11" cy="11" r="7" />
-                        <path d="M20 20l-4-4" />
-                    </svg>
-                </button>
-                @if (Route::has('login'))
-                    <a href="{{ route('login') }}"
-                        class="flex h-[43px] w-[103px] items-center justify-center rounded-md border border-[#17665E] text-[15px] text-[#17665E] transition hover:bg-[#E4F1EE]">
-                        Login
-                    </a>
-                @endif
-                <a href="{{ route('laporan.create') }}"
-                    class="flex h-[43px] w-[158px] items-center justify-center rounded-md bg-[#17665E] text-[15px] font-medium text-white transition hover:bg-[#0f4f49]">
-                    Buat Laporan
-                </a>
-            </div>
-        </nav>
-    </header>
+    <x-publik.navbar active="beranda" />
 
     <main>
         {{--  HERO  --}}
@@ -138,7 +102,7 @@
             </div>
         </section>
 
-        {{-- ===================== LAYANAN (394px) ===================== --}}
+        {{-- LAYANAN --}}
         <section id="layanan" class="bg-white py-14 lg:h-[394px] lg:pb-0 lg:pt-[58px]">
             <div class="mx-auto max-w-[1116px] px-6 lg:px-0">
                 <div class="mb-10 text-center">
@@ -164,11 +128,11 @@
             </div>
         </section>
 
-        {{-- ===================== CHATBOT CTA (313px) ===================== --}}
+        {{-- CHATBOT CTA --}}
         <section class="bg-[#F3F6F5] py-10 lg:h-[313px] lg:py-0">
             <div
                 class="mx-auto flex h-full max-w-[1116px] flex-col items-center gap-10 px-6 lg:flex-row lg:gap-0 lg:px-0">
-                {{-- Placeholder ilustrasi (472 x 234) --}}
+                {{-- Placeholder --}}
                 <div
                     class="flex aspect-[2/1] w-full shrink-0 flex-col items-center justify-center rounded-xl bg-[#E4F1EE] lg:aspect-auto lg:h-[234px] lg:w-[472px]">
                     <svg class="h-[56px] w-[64px] text-[#A9CBC5]" viewBox="0 0 56 48" fill="currentColor">
@@ -198,7 +162,7 @@
             </div>
         </section>
 
-        {{-- ===================== INFORMASI TERBARU (492px) ===================== --}}
+        {{-- INFORMASI  --}}
         <section id="informasi" class="bg-white py-12 lg:h-[492px] lg:pb-0 lg:pt-[62px]">
             <div class="mx-auto max-w-[1116px] px-6 lg:px-0">
                 <div class="mb-7 flex items-center justify-between">
@@ -240,7 +204,7 @@
         </section>
     </main>
 
-    {{-- ===================== FOOTER (211px) ===================== --}}
+    {{-- FOOTER --}}
     <footer id="faq" class="border-t border-[#e6ecea] bg-[#F3F6F5] py-8 lg:h-[211px] lg:py-0 lg:pt-[50px]">
         <div class="mx-auto flex max-w-[1116px] flex-col justify-between gap-8 px-6 md:flex-row lg:px-0">
             <div>

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\LaporanController;
+use App\Http\Controllers\LacakController;
 use App\Http\Controllers\Ketua\DashboardController as KetuaDashboardController;
 use App\Http\Controllers\Petugas\DashboardController as PetugasDashboardController;
 use App\Http\Controllers\ProfileController;
@@ -17,10 +18,16 @@ Route::prefix('laporan')->name('laporan.')->group(function () {
 
     Route::get('/buat/detail', [LaporanController::class, 'rincian'])->name('rincian');
     Route::post('/buat/detail', [LaporanController::class, 'store'])
-        ->middleware('throttle:10,1') 
+        ->middleware('throttle:10,1')
         ->name('store');
 
     Route::get('/konfirmasi', [LaporanController::class, 'konfirmasi'])->name('konfirmasi');
+
+    Route::get('/lacak', [LacakController::class, 'form'])->name('lacak');
+    Route::post('/lacak', [LacakController::class, 'cek'])
+        ->middleware('throttle:20,1')
+        ->name('lacak.cek');
+    Route::get('/status', [LacakController::class, 'status'])->name('status');
 });
 
 Route::middleware('auth')->group(function () {

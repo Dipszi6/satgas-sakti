@@ -100,6 +100,12 @@
                         berlaku.</x-publik.info>
                 </div>
 
+                <p class="mt-4 text-center text-[12px] leading-5 text-[#6b7a77]">
+                    <span class="text-[#b42318]">Usahakan simpan Ticket ID & PIN anda.</span> Lupa Ticket ID & PIN? Laporan dengan kontak dapat dibantu
+                    <a href="{{ route('home') }}#faq" class="text-[#17665E] hover:underline">layanan Satgas PPKS</a>.
+                    Ticket ID & PIN Laporan anonim tidak dapat dipulihkan.
+                </p>
+
                 <button type="submit"
                     class="mt-5 h-[44px] w-full rounded-md bg-[#17665E] text-[14px] font-semibold text-white transition hover:bg-[#0f4f49]">
                     Lanjutkan

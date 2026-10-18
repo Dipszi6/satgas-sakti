@@ -59,7 +59,7 @@
                 </div>
             </div>
 
-            <a href="{{ url('/laporan/lacak') }}"
+            <a href="{{ route('laporan.lacak') }}"
                 class="mt-5 flex h-[44px] w-full items-center justify-center rounded-md bg-[#17665E] text-[14px] font-semibold text-white transition hover:bg-[#0f4f49]">
                 Lacak Laporan
             </a>
