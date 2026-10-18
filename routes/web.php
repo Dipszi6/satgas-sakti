@@ -3,6 +3,7 @@
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LacakController;
 use App\Http\Controllers\Ketua\DashboardController as KetuaDashboardController;
+use App\Http\Controllers\Petugas\LaporanController as PetugasLaporanController;
 use App\Http\Controllers\Petugas\DashboardController as PetugasDashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -43,6 +44,7 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'role:petugas'])
     ->prefix('petugas')->name('petugas.')->group(function () {
         Route::get('/dashboard', [PetugasDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/laporan', [PetugasLaporanController::class, 'index'])->name('laporan.index');
     });
 
 Route::middleware(['auth', 'role:ketua_satgas'])

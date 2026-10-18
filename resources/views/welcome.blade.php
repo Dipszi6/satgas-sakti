@@ -129,17 +129,14 @@
         </section>
 
         {{-- CHATBOT CTA --}}
-        <section class="bg-[#F3F6F5] py-10 lg:h-[313px] lg:py-0">
+        <section class="bg-[#E4F1EE] py-10 lg:h-[313px] lg:py-0">
             <div
                 class="mx-auto flex h-full max-w-[1116px] flex-col items-center gap-10 px-6 lg:flex-row lg:gap-0 lg:px-0">
                 {{-- Placeholder --}}
                 <div
-                    class="flex aspect-[2/1] w-full shrink-0 flex-col items-center justify-center rounded-xl bg-[#E4F1EE] lg:aspect-auto lg:h-[234px] lg:w-[472px]">
-                    <svg class="h-[56px] w-[64px] text-[#A9CBC5]" viewBox="0 0 56 48" fill="currentColor">
-                        <circle cx="46" cy="8" r="6" />
-                        <path d="M0 46l20-26 12 14 8-9 16 21z" />
-                    </svg>
-                    <span class="mt-3 text-[14px] text-[#4b5d5a]">Ilustrasi Image</span>
+                    class="flex aspect-[2/1] w-full shrink-0 flex-col items-center justify-center rounded-xl lg:aspect-auto lg:h-[234px] lg:w-[472px]">
+                     <img src="{{ asset('images/cta-ilustrasi.png') }}" alt="Ilustrasi pendampingan korban"
+                    class="h-auto w-full max-w-[472px] object-contain object-bottom lg:h-[234px] lg:w-[472px] lg:mr-[10px]">
                 </div>
 
                 <div class="lg:ml-[105px]">

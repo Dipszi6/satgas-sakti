@@ -3,8 +3,10 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+
 use Illuminate\Support\Str;
 
 class Laporan extends Model
@@ -36,6 +38,15 @@ class Laporan extends Model
         'perlu_dilengkapi' => 'Perlu Dilengkapi',
         'terverifikasi' => 'Terverifikasi',
         'investigasi' => 'Dalam Penanganan',
+        'tindak_lanjut' => 'Tindak Lanjut',
+        'selesai' => 'Selesai',
+    ];
+
+    public const LABEL_PETUGAS = [
+        'diterima' => 'Diterima',
+        'perlu_dilengkapi' => 'Perlu Dilengkapi',
+        'terverifikasi' => 'Terverifikasi',
+        'investigasi' => 'Investigasi',
         'tindak_lanjut' => 'Tindak Lanjut',
         'selesai' => 'Selesai',
     ];
@@ -112,6 +123,36 @@ class Laporan extends Model
     {
         return $this->belongsTo(User::class, 'petugas_id');
     }
+
+    public function getKodeAttribute(): string
+    {
+        return 'LP-' . str_pad((string) $this->id, 4, '0', STR_PAD_LEFT);
+    }
+
+    public function scopeFilter(Builder $query, array $f): Builder
+    {
+        return $query
+            ->when($f['q'] ?? null, function ($q, $cari) {
+                $cari = trim($cari);
+
+                if (preg_match('/^LP-?0*(\d+)$/i', $cari, $m)) {
+                    $q->where('id', (int) $m[1]);
+                } else {
+                    $q->where('subjek', 'like', '%' . addcslashes($cari, '%_\\') . '%');
+                }
+            })
+            ->when($f['status'] ?? null, fn($q, $s) => $q->where('status', $s))
+            ->when($f['kategori'] ?? null, fn($q, $k) => $q->where('kategori', $k))
+            ->when($f['tanggal'] ?? null, function ($q, $t) {
+                match ($t) {
+                    'hari_ini' => $q->whereDate('created_at', today()),
+                    '7_hari' => $q->where('created_at', '>=', now()->subDays(7)->startOfDay()),
+                    '30_hari' => $q->where('created_at', '>=', now()->subDays(30)->startOfDay()),
+                    default => null,
+                };
+            });
+    }
+
     public function bukti(): HasMany
     {
         return $this->hasMany(LaporanBukti::class);
