@@ -6,8 +6,8 @@
         : 'text-[#1f2d2b] hover:text-[#17665E]';
 @endphp
 
-<header class="border-b border-[#e6ecea] bg-white">
-    <nav class="mx-auto flex h-[72px] max-w-[1262px] items-center justify-between px-6">
+<header class="sticky top-0 left-0 right-0 w-full border-b border-[#e6ecea] bg-white z-50">
+    <nav class="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between px-6">
         <a href="{{ route('home') }}" class="text-[22px] font-semibold text-[#17665E]">Satgas Sakti</a>
 
         <ul class="hidden items-center gap-10 text-[14px] md:flex">

@@ -4,6 +4,8 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
@@ -156,6 +158,22 @@ class Laporan extends Model
     public function bukti(): HasMany
     {
         return $this->hasMany(LaporanBukti::class);
+    }
+
+    public function simpanBukti(array $berkas): void
+    {
+        foreach ($berkas as $b) {
+            $path = "bukti/{$this->id}/" . Str::uuid() . '.enc';
+
+            Storage::disk('local')->put($path, Crypt::encryptString($b->get()));
+
+            $this->bukti()->create([
+                'path' => $path,
+                'nama_asli' => Str::limit($b->getClientOriginalName(), 200, ''),
+                'mime' => $b->getMimeType(),
+                'ukuran' => $b->getSize(),
+            ]);
+        }
     }
     public function pesan(): HasMany
     {

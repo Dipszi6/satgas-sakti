@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AuditLog;
 use App\Models\Laporan;
+use App\Models\PesanLaporan;
+use App\Models\RiwayatStatus;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
@@ -13,6 +17,7 @@ class LacakController extends Controller
     private const MAKS_PERCOBAAN = 5;
     private const KUNCI_DETIK = 900;
     private const SESI_MENIT = 30;
+    private const MAKS_BUKTI = 10;
 
     public function form()
     {
@@ -69,14 +74,10 @@ class LacakController extends Controller
 
     public function status()
     {
-        $akses = session('laporan_akses');
+        $akses = $this->akses();
 
-        if (!$akses || $akses['sampai'] < now()->timestamp) {
-            session()->forget('laporan_akses');
-
-            return redirect()->route('laporan.lacak')->withErrors([
-                'ticket_id' => 'Sesi pelacakan berakhir. Masukkan kembali Ticket ID dan PIN.',
-            ]);
+        if (!$akses) {
+            return $this->sesiBerakhir();
         }
 
         $laporan = Laporan::with('riwayat')->findOrFail($akses['id']);
@@ -89,5 +90,100 @@ class LacakController extends Controller
         return response()
             ->view('laporan.status', compact('laporan', 'infoPetugas'))
             ->header('Cache-Control', 'no-store');
+    }
+
+    public function lengkapi(Request $request)
+    {
+        $akses = $this->akses();
+
+        if (!$akses) {
+            return $this->sesiBerakhir();
+        }
+
+        $request->validateWithBag('lengkapi', [
+            'pesan' => ['nullable', 'string', 'max:2000', 'required_without:bukti'],
+            'bukti' => ['nullable', 'array', 'max:5', 'required_without:pesan'],
+            'bukti.*' => ['file', 'mimes:jpg,jpeg,png,pdf', 'max:5120'],
+        ], [
+            'pesan.required_without' => 'Isi informasi tambahan atau lampirkan berkas.',
+            'bukti.required_without' => 'Isi informasi tambahan atau lampirkan berkas.',
+            'bukti.*.mimes' => 'Berkas harus berformat JPG, PNG, atau PDF.',
+            'bukti.*.max' => 'Ukuran tiap berkas maksimal 5 MB.',
+        ]);
+
+        $hasil = DB::transaction(function () use ($akses, $request) {
+            $laporan = Laporan::lockForUpdate()->find($akses['id']);
+
+            if (!$laporan || $laporan->status !== 'perlu_dilengkapi') {
+                return 'status';
+            }
+
+            $berkas = $request->file('bukti', []);
+
+            if ($laporan->bukti()->count() + count($berkas) > self::MAKS_BUKTI) {
+                return 'batas';
+            }
+
+            if ($request->filled('pesan')) {
+                PesanLaporan::create([
+                    'laporan_id' => $laporan->id,
+                    'pengirim' => 'pelapor',
+                    'user_id' => null,
+                    'isi' => $request->input('pesan'),
+                ]);
+            }
+
+            if ($berkas) {
+                $laporan->simpanBukti($berkas);
+            }
+
+            $laporan->status = 'diterima';
+            $laporan->save();
+
+            RiwayatStatus::create([
+                'laporan_id' => $laporan->id,
+                'status_dari' => 'perlu_dilengkapi',
+                'status_ke' => 'diterima',
+                'user_id' => null,
+                'keterangan' => 'Pelapor melengkapi informasi.',
+            ]);
+
+            AuditLog::catat('pelapor_melengkapi', $laporan->id);
+
+            return 'ok';
+        });
+
+        if ($hasil === 'status') {
+            return redirect()->route('laporan.status')->withErrors(
+                ['lengkapi' => 'Laporan Anda saat ini tidak sedang meminta kelengkapan informasi.'],
+                'lengkapi'
+            );
+        }
+
+        if ($hasil === 'batas') {
+            return redirect()->route('laporan.status')->withErrors(
+                ['lengkapi' => 'Jumlah berkas bukti untuk laporan ini sudah mencapai batas maksimal.'],
+                'lengkapi'
+            );
+        }
+
+        return redirect()->route('laporan.status')
+            ->with('sukses', 'Informasi tambahan berhasil dikirim. Petugas akan memeriksanya kembali.');
+    }
+
+    private function akses(): ?array
+    {
+        $akses = session('laporan_akses');
+
+        return ($akses && $akses['sampai'] >= now()->timestamp) ? $akses : null;
+    }
+
+    private function sesiBerakhir()
+    {
+        session()->forget('laporan_akses');
+
+        return redirect()->route('laporan.lacak')->withErrors([
+            'ticket_id' => 'Sesi pelacakan berakhir. Masukkan kembali Ticket ID dan PIN.',
+        ]);
     }
 }

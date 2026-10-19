@@ -7,12 +7,26 @@
         ['judul' => 'Penanganan Laporan', 'status' => 'tindak_lanjut', 'desk' => 'Dilakukan sesuai hasil verifikasi dan prosedur.'],
         ['judul' => 'Tindak Lanjut dan Penyelesaian', 'status' => 'selesai', 'desk' => 'Status akan diperbarui sesuai perkembangan laporan.'],
     ];
+
+    $tahapDari = ['diterima' => 1, 'perlu_dilengkapi' => 2, 'terverifikasi' => 2, 'investigasi' => 3, 'tindak_lanjut' => 4, 'selesai' => 4];
+    $catatanTahap = [];
+    foreach ($laporan->riwayat as $r) {
+        if ($r->user_id && $r->keterangan) {
+            $catatanTahap[$tahapDari[$r->status_ke]] = $r->keterangan;
+        }
+    }
 @endphp
 
 <x-publik-layout title="Detail Status Laporan" :crumbs="['Beranda' => route('home'), 'Lacak Laporan' => route('laporan.lacak'), 'Detail Status Laporan' => null]">
 
     <h1 class="mt-4 text-[30px] font-semibold leading-tight text-[#12282A]">Detail Status Laporan</h1>
     <p class="mt-1 text-[14px] text-[#6b7a77]">Pantau perkembangan dan riwayat penanganan laporan Anda.</p>
+    @if (session('sukses'))
+        <div class="mt-4 rounded-lg border border-[#CFE7E1] bg-[#E4F1EE] px-4 py-3 text-[13px] text-[#17665E]"
+            role="status">
+            {{ session('sukses') }}
+        </div>
+    @endif
 
     <section class="mt-6 rounded-2xl bg-[#F3F6F5] p-6 sm:p-8">
 
@@ -55,6 +69,60 @@
             </dl>
         </div>
 
+        @if ($laporan->status === 'perlu_dilengkapi')
+            <div class="mt-5 rounded-xl border border-[#f3d9a8] bg-[#FDF3E3] p-6">
+                <div class="flex items-start gap-3">
+                    <span
+                        class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#F0A83A] text-[12px] font-bold text-white">!</span>
+                    <div>
+                        <h2 class="text-[18px] font-semibold text-[#7a4a00]">Lengkapi Laporan</h2>
+                        <p class="mt-1 text-[12px] leading-5 text-[#7a4a00]">
+                            Petugas membutuhkan informasi tambahan. Lengkapi laporan pada kartu di atas.
+                            lalu kirim jawaban atau berkas tambahan di sini.
+                        </p>
+                    </div>
+                </div>
+
+                <form method="POST" action="{{ route('laporan.lengkapi') }}" enctype="multipart/form-data"
+                    class="mt-4 space-y-4" x-data="{ nama: [] }">
+                    @csrf
+
+                    <div>
+                        <label for="pesan" class="block text-[13px] text-[#12282A]">Informasi tambahan</label>
+                        <textarea id="pesan" name="pesan" rows="4" maxlength="2000"
+                            placeholder="Tulis informasi yang diminta petugas..."
+                            class="mt-1.5 w-full rounded-md border border-[#e6d3ad] bg-white px-4 py-2.5 text-[13px] focus:border-[#17665E] focus:outline-none focus:ring-1 focus:ring-[#17665E]">{{ old('pesan') }}</textarea>
+                    </div>
+
+                    <div>
+                        <label for="bukti" class="block text-[13px] text-[#12282A]">Berkas tambahan <span
+                                class="text-[#6b7a77]">(opsional)</span></label>
+                        <input id="bukti" name="bukti[]" type="file" multiple accept=".jpg,.jpeg,.png,.pdf"
+                            @change="nama = [...$event.target.files].map(f => f.name)"
+                            class="mt-1.5 block w-full text-[12px] file:mr-4 file:rounded-md file:border-0 file:bg-white file:px-4 file:py-2 file:text-[12px] file:font-medium file:text-[#17665E]">
+                        <p class="mt-1 text-[11px] text-[#7a4a00]">JPG, PNG, atau PDF. Maksimal 5 berkas, masing-masing 5
+                            MB. Hindari data pribadi yang tidak diperlukan.</p>
+                        <ul x-show="nama.length" x-cloak class="mt-2 space-y-0.5 text-[12px] text-[#12282A]">
+                            <template x-for="n in nama" :key="n">
+                                <li x-text="'• ' + n"></li>
+                            </template>
+                        </ul>
+                    </div>
+
+                    @if ($errors->getBag('lengkapi')->any())
+                        <p class="rounded-md bg-[#fdeceb] px-3 py-2 text-[12px] text-[#b42318]" role="alert">
+                            {{ $errors->getBag('lengkapi')->first() }}
+                        </p>
+                    @endif
+
+                    <button type="submit"
+                        class="h-[42px] rounded-md bg-[#17665E] px-8 text-[13px] font-semibold text-white transition hover:bg-[#0f4f49]">
+                        Kirim Informasi
+                    </button>
+                </form>
+            </div>
+        @endif
+
         <div class="mt-5 grid gap-5 lg:grid-cols-[1fr_340px]">
 
             <div class="rounded-xl border border-[#e6ecea] bg-white p-6">
@@ -68,6 +136,7 @@
                             $done = $no <= $selesai;
                             $act = $no === $aktif;
                             $waktu = $done ? $laporan->riwayat->firstWhere('status_ke', $l['status'])?->created_at : null;
+                            $catatan = $catatanTahap[$no] ?? null;
                         @endphp
 
                         <li class="relative pb-7 pl-9 last:pb-0">
@@ -78,7 +147,7 @@
 
                             <span
                                 class="absolute left-0 top-0.5 flex h-5 w-5 items-center justify-center rounded-full
-                                    {{ $done ? 'bg-[#17665E] text-white' : ($act ? 'border-2 border-[#17665E] bg-white' : 'border-2 border-[#c3cecb] bg-white') }}">
+                                                    {{ $done ? 'bg-[#17665E] text-white' : ($act ? 'border-2 border-[#17665E] bg-white' : 'border-2 border-[#c3cecb] bg-white') }}">
                                 @if ($done)
                                     <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                         stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
@@ -91,7 +160,8 @@
 
                             <p
                                 class="text-[14px] {{ $done || $act ? 'font-semibold text-[#17665E]' : 'font-medium text-[#4b5d5a]' }}">
-                                {{ $l['judul'] }}</p>
+                                {{ $l['judul'] }}
+                            </p>
 
                             <p class="mt-0.5 text-[12px] leading-5 text-[#6b7a77]">
                                 @if ($laporan->status === 'perlu_dilengkapi' && $no === 2)
@@ -105,6 +175,11 @@
 
                             @if ($waktu)
                                 <p class="mt-0.5 text-[10px] text-[#9aa9a6]">{{ $waktu->translatedFormat('d F Y, H:i') }} WIB
+                                </p>
+                            @endif
+                            @if ($catatan)
+                                <p class="mt-2 rounded-md bg-[#F3F6F5] px-3 py-2 text-[12px] leading-5 text-[#4b5d5a]">
+                                    {{ $catatan }}
                                 </p>
                             @endif
                         </li>
@@ -129,9 +204,11 @@
                             <p class="text-[13px] text-[#12282A]">Informasi petugas</p>
                             @if ($infoPetugas)
                                 <p class="mt-0.5 whitespace-pre-line text-[12px] leading-5 text-[#4b5d5a]">
-                                    {{ $infoPetugas->isi }}</p>
+                                    {{ $infoPetugas->isi }}
+                                </p>
                                 <p class="mt-1 text-[10px] text-[#9aa9a6]">
-                                    {{ $infoPetugas->created_at->translatedFormat('d F Y, H:i') }} WIB</p>
+                                    {{ $infoPetugas->created_at->translatedFormat('d F Y, H:i') }} WIB
+                                </p>
                             @else
                                 <p class="mt-0.5 text-[12px] text-[#6b7a77]">Belum ada informasi tambahan.</p>
                             @endif

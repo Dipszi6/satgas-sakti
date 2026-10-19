@@ -29,6 +29,9 @@ Route::prefix('laporan')->name('laporan.')->group(function () {
         ->middleware('throttle:20,1')
         ->name('lacak.cek');
     Route::get('/status', [LacakController::class, 'status'])->name('status');
+    Route::post('/status/lengkapi', [LacakController::class, 'lengkapi'])
+    ->middleware('throttle:10,1')
+    ->name('lengkapi');
 });
 
 Route::middleware('auth')->group(function () {
@@ -45,6 +48,13 @@ Route::middleware(['auth', 'role:petugas'])
     ->prefix('petugas')->name('petugas.')->group(function () {
         Route::get('/dashboard', [PetugasDashboardController::class, 'index'])->name('dashboard');
         Route::get('/laporan', [PetugasLaporanController::class, 'index'])->name('laporan.index');
+
+        Route::get('/laporan/{laporan}', [PetugasLaporanController::class, 'show'])->name('laporan.show');
+        Route::patch('/laporan/{laporan}/status', [PetugasLaporanController::class, 'ubahStatus'])->name('laporan.status');
+        Route::patch('/laporan/{laporan}/urgensi', [PetugasLaporanController::class, 'ubahUrgensi'])->name('laporan.urgensi');
+        Route::post('/laporan/{laporan}/catatan', [PetugasLaporanController::class, 'tambahCatatan'])->name('laporan.catatan');
+        Route::post('/laporan/{laporan}/pesan', [PetugasLaporanController::class, 'kirimPesan'])->name('laporan.pesan');
+        Route::get('/laporan/{laporan}/bukti/{bukti}', [PetugasLaporanController::class, 'unduhBukti'])->name('laporan.bukti');
     });
 
 Route::middleware(['auth', 'role:ketua_satgas'])
