@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LacakController;
+use App\Http\Controllers\Petugas\ArtikelController;
 use App\Http\Controllers\Ketua\DashboardController as KetuaDashboardController;
 use App\Http\Controllers\Petugas\LaporanController as PetugasLaporanController;
 use App\Http\Controllers\Petugas\DashboardController as PetugasDashboardController;
@@ -30,8 +31,8 @@ Route::prefix('laporan')->name('laporan.')->group(function () {
         ->name('lacak.cek');
     Route::get('/status', [LacakController::class, 'status'])->name('status');
     Route::post('/status/lengkapi', [LacakController::class, 'lengkapi'])
-    ->middleware('throttle:10,1')
-    ->name('lengkapi');
+        ->middleware('throttle:10,1')
+        ->name('lengkapi');
 });
 
 Route::middleware('auth')->group(function () {
@@ -55,6 +56,16 @@ Route::middleware(['auth', 'role:petugas'])
         Route::post('/laporan/{laporan}/catatan', [PetugasLaporanController::class, 'tambahCatatan'])->name('laporan.catatan');
         Route::post('/laporan/{laporan}/pesan', [PetugasLaporanController::class, 'kirimPesan'])->name('laporan.pesan');
         Route::get('/laporan/{laporan}/bukti/{bukti}', [PetugasLaporanController::class, 'unduhBukti'])->name('laporan.bukti');
+
+        Route::prefix('knowledge-base')->name('kb.')->group(function () {
+            Route::get('/', [ArtikelController::class, 'index'])->name('index');
+            Route::post('/', [ArtikelController::class, 'store'])->name('store');
+            Route::get('/{artikel}', [ArtikelController::class, 'show'])->name('show');
+            Route::put('/{artikel}', [ArtikelController::class, 'update'])->name('update');
+            Route::patch('/{artikel}/arsip', [ArtikelController::class, 'arsipkan'])->name('arsip');
+            Route::patch('/{artikel}/pulihkan', [ArtikelController::class, 'pulihkan'])->name('pulihkan');
+            Route::delete('/{artikel}', [ArtikelController::class, 'destroy'])->name('destroy');
+        });
     });
 
 Route::middleware(['auth', 'role:ketua_satgas'])
