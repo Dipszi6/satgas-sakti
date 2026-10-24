@@ -1,38 +1,55 @@
 @props(['active' => null])
 
 @php
-    $nav = fn($key) => $active === $key
-        ? 'font-medium text-[#17665E]'
-        : 'text-[#1f2d2b] hover:text-[#17665E]';
+    $link = fn($key) => $active === $key ? 'font-medium text-[#17665E]' : 'text-[#1f2d2b] hover:text-[#17665E]';
+    $bergaris = in_array($active, ['beranda', 'informasi'], true);
 @endphp
 
-<header class="sticky top-0 left-0 right-0 w-full border-b border-[#e6ecea] bg-white z-50">
-    <nav class="mx-auto flex h-[72px] w-full max-w-[1440px] items-center justify-between px-6">
-        <a href="{{ route('home') }}" class="text-[22px] font-semibold text-[#17665E]">Satgas Sakti</a>
+<header class="border-b border-[#e6ecea] bg-white">
+    <nav class="mx-auto flex h-[72px] max-w-[1262px] items-center justify-between px-6 lg:h-[94px]">
 
-        <ul class="hidden items-center gap-10 text-[14px] md:flex">
-            <li><a href="{{ route('home') }}" class="{{ $nav('beranda') }}">Beranda</a></li>
-            <li><a href="{{ route('home') }}#layanan" class="{{ $nav('layanan') }}">Layanan</a></li>
-            <li><a href="{{ route('home') }}#informasi" class="{{ $nav('informasi') }}">Informasi</a></li>
-            <li><a href="{{ route('home') }}#faq" class="{{ $nav('faq') }}">FAQ</a></li>
+        <a href="{{ route('home') }}" class="text-[22px] font-semibold text-[#17665E] lg:text-[24px]">Satgas Sakti</a>
+
+        <ul class="hidden items-center gap-10 text-[16px] md:flex">
+            <li>
+                <a href="{{ route('home') }}" class="relative inline-block pb-1 {{ $link('beranda') }}">
+                    Beranda
+                    @if ($active === 'beranda')
+                        <span class="absolute bottom-0 left-0 h-[3px] w-full rounded-full bg-[#17665E]"></span>
+                    @endif
+                </a>
+            </li>
+            <li><a href="{{ route('home') }}#layanan" class="inline-block pb-1 {{ $link('layanan') }}">Layanan</a></li>
+            <li>
+                <a href="{{ route('informasi.index') }}" class="relative inline-block pb-1 {{ $link('informasi') }}">
+                    Informasi
+                    @if ($active === 'informasi')
+                        <span class="absolute bottom-0 left-0 h-[3px] w-full rounded-full bg-[#17665E]"></span>
+                    @endif
+                </a>
+            </li>
+            <li><a href="{{ route('home') }}#faq" class="inline-block pb-1 {{ $link('faq') }}">FAQ</a></li>
         </ul>
 
-        <div class="flex items-center gap-3">
-            <button type="button" aria-label="Cari" class="mr-1 hidden text-[#1f2d2b] hover:text-[#17665E] sm:block">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
-                    stroke-linecap="round">
+        <div class="flex items-center gap-3 lg:gap-4">
+            <a href="{{ route('informasi.index') }}#overview" aria-label="Cari informasi"
+                class="mr-1 hidden text-[#1f2d2b] hover:text-[#17665E] sm:block">
+                <svg class="h-7 w-7 lg:h-8 lg:w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="1.5" stroke-linecap="round">
                     <circle cx="11" cy="11" r="7" />
                     <path d="M20 20l-4-4" />
                 </svg>
-            </button>
+            </a>
+
             @if (Route::has('login'))
                 <a href="{{ route('login') }}"
-                    class="hidden h-[38px] w-[84px] items-center justify-center rounded-md border border-[#17665E] text-[13px] text-[#17665E] transition hover:bg-[#E4F1EE] sm:flex">
+                    class="hidden h-[43px] w-[103px] items-center justify-center rounded-md border border-[#17665E] text-[15px] text-[#17665E] transition hover:bg-[#E4F1EE] sm:flex">
                     Login
                 </a>
             @endif
+
             <a href="{{ route('laporan.create') }}"
-                class="flex h-[38px] items-center justify-center rounded-md bg-[#17665E] px-5 text-[13px] font-medium text-white transition hover:bg-[#0f4f49]">
+                class="flex h-[43px] items-center justify-center rounded-md bg-[#17665E] px-5 text-[14px] font-medium text-white transition hover:bg-[#0f4f49] lg:w-[158px] lg:px-0 lg:text-[15px]">
                 Buat Laporan
             </a>
         </div>

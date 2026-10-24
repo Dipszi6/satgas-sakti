@@ -1,8 +1,10 @@
 @php
-    $kolom = 'h-[42px] w-full rounded-md border border-[#dfe7e5] bg-white px-3 text-[12px] text-[#4b5d5a] focus:border-[#17665E] focus:outline-none focus:ring-1 focus:ring-[#17665E]';
-    $isian = 'mt-1.5 w-full rounded-md border border-[#dfe7e5] bg-white px-3 py-2.5 text-[13px] placeholder:text-[#a3b0ad] focus:border-[#17665E] focus:outline-none focus:ring-1 focus:ring-[#17665E]';
+    $kolom =
+        'h-[42px] w-full rounded-md border border-[#dfe7e5] bg-white px-3 text-[12px] text-[#4b5d5a] focus:border-[#17665E] focus:outline-none focus:ring-1 focus:ring-[#17665E]';
+    $isian =
+        'mt-1.5 w-full rounded-md border border-[#dfe7e5] bg-white px-3 py-2.5 text-[13px] placeholder:text-[#a3b0ad] focus:border-[#17665E] focus:outline-none focus:ring-1 focus:ring-[#17665E]';
     $galat = 'mt-1 text-[12px] text-[#b42318]';
-    $statusAwal = old('status', ($edit && $edit->status === 'published') ? 'published' : 'draft');
+    $statusAwal = old('status', $edit && $edit->status === 'published' ? 'published' : 'draft');
     $kartu = [
         ['Total Artikel', $stat['total'], 'text-[#12282A]'],
         ['Dipublikasikan', $stat['terbit'], 'text-[#17665E]'],
@@ -41,7 +43,8 @@
         @foreach ($kartu as [$judul, $angka, $warna])
             <div class="rounded-lg border border-[#e6ecea] bg-white px-5 py-4">
                 <p class="text-[12px] text-[#6b7a77]">{{ $judul }}</p>
-                <p class="mt-1 text-[30px] font-bold leading-tight {{ $warna }}">{{ number_format($angka, 0, ',', '.') }}
+                <p class="mt-1 text-[30px] font-bold leading-tight {{ $warna }}">
+                    {{ number_format($angka, 0, ',', '.') }}
                 </p>
             </div>
         @endforeach
@@ -105,8 +108,9 @@
 
                             <div class="relative inline-block text-left" x-data="{ buka: false }"
                                 @click.outside="buka = false" @keydown.escape="buka = false">
-                                <button type="button" @click="buka = !buka" aria-label="Menu lainnya" aria-haspopup="true"
-                                    :aria-expanded="buka" class="px-2 text-[#4b5d5a] hover:text-[#17665E]">
+                                <button type="button" @click="buka = !buka" aria-label="Menu lainnya"
+                                    aria-haspopup="true" :aria-expanded="buka"
+                                    class="px-2 text-[#4b5d5a] hover:text-[#17665E]">
                                     <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                                         <circle cx="5" cy="12" r="1.8" />
                                         <circle cx="12" cy="12" r="1.8" />
@@ -147,7 +151,8 @@
                     </tr>
                 @empty
                     <tr>
-                        <td colspan="5" class="px-4 py-12 text-center text-[13px] text-[#6b7a77]">Tidak ada artikel yang
+                        <td colspan="5" class="px-4 py-12 text-center text-[13px] text-[#6b7a77]">Tidak ada artikel
+                            yang
                             sesuai.</td>
                     </tr>
                 @endforelse
@@ -159,28 +164,33 @@
 
     {{-- Form Tambah / Edit --}}
     <section id="form-artikel" class="mt-8 rounded-xl border border-[#e6ecea] bg-white p-5 sm:p-6"
-        x-data="{ status: '{{ $statusAwal }}' }" @if ($errors->any() && !$errors->has('hapus'))
-        x-init="$el.scrollIntoView({ block: 'center' })" @endif>
+        x-data="{ status: '{{ $statusAwal }}', preview: null }"
+        @if ($errors->any() && !$errors->has('hapus')) x-init="$el.scrollIntoView({ block: 'center' })" @endif>
 
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="text-[20px] font-semibold text-[#12282A]">{{ $edit ? 'Edit Artikel' : 'Tambah Artikel' }}</h2>
             @if ($edit)
-                <a href="{{ route('petugas.kb.index') }}" class="text-[12px] text-[#17665E] hover:underline">Batal edit</a>
+                <a href="{{ route('petugas.kb.index') }}" class="text-[12px] text-[#17665E] hover:underline">Batal
+                    edit</a>
             @endif
         </div>
 
         <form method="POST" action="{{ $edit ? route('petugas.kb.update', $edit) : route('petugas.kb.store') }}"
-            class="mt-4">
+            enctype="multipart/form-data" class="mt-4">
             @csrf
-            @if ($edit) @method('PUT') @endif
+            @if ($edit)
+                @method('PUT')
+            @endif
 
             <div class="grid gap-4 lg:grid-cols-[1fr_260px_260px]">
                 <div>
                     <label for="judul" class="text-[13px] text-[#12282A]">Judul Artikel</label>
-                    <input id="judul" name="judul" type="text" maxlength="150" placeholder="Masukkan judul artikel"
-                        value="{{ old('judul', $edit->judul ?? '') }}" class="{{ $isian }}">
+                    <input id="judul" name="judul" type="text" maxlength="150"
+                        placeholder="Masukkan judul artikel" value="{{ old('judul', $edit->judul ?? '') }}"
+                        class="{{ $isian }}">
                     @error('judul')
-                    <p class="{{ $galat }}">{{ $message }}</p> @enderror
+                        <p class="{{ $galat }}">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div>
@@ -193,7 +203,8 @@
                         @endforeach
                     </select>
                     @error('kategori')
-                    <p class="{{ $galat }}">{{ $message }}</p> @enderror
+                        <p class="{{ $galat }}">{{ $message }}</p>
+                    @enderror
                 </div>
 
                 <div>
@@ -203,18 +214,67 @@
                         <option value="published">Terbit</option>
                     </select>
                     @error('status')
-                    <p class="{{ $galat }}">{{ $message }}</p> @enderror
+                        <p class="{{ $galat }}">{{ $message }}</p>
+                    @enderror
                 </div>
+            </div>
+
+            <div class="mt-4">
+                <label for="sampul" class="text-[13px] text-[#12282A]">Gambar Sampul <span
+                        class="text-[#6b7a77]">(opsional)</span></label>
+
+                <div class="mt-1.5 flex flex-wrap items-center gap-4">
+                    <div
+                        class="h-[72px] w-[128px] shrink-0 overflow-hidden rounded-md bg-[#F3F6F5] ring-1 ring-[#e6ecea]">
+                        <img x-show="preview" x-cloak :src="preview" alt="Pratinjau sampul"
+                            class="h-full w-full object-cover">
+                        @if ($edit?->gambar)
+                            <img x-show="!preview" src="{{ $edit->sampulUrl() }}" alt="Sampul saat ini"
+                                class="h-full w-full object-cover">
+                        @else
+                            <span x-show="!preview"
+                                class="flex h-full items-center justify-center text-[10px] text-[#9aa9a6]">Belum ada
+                                sampul</span>
+                        @endif
+                    </div>
+
+                    <div>
+                        <input id="sampul" name="sampul" type="file" accept=".jpg,.jpeg,.png,.webp"
+                            @change="preview = $event.target.files[0] ? URL.createObjectURL($event.target.files[0]) : null"
+                            class="block text-[12px] file:mr-3 file:rounded-md file:border file:border-[#17665E] file:bg-white file:px-4 file:py-1.5 file:text-[12px] file:font-medium file:text-[#17665E]">
+                        <p class="mt-1 text-[11px] text-[#6b7a77]">JPG, PNG, atau WebP, maksimal 2 MB. Disarankan rasio
+                            16:9 (contoh 1200 x 675 piksel).</p>
+
+                        @if ($edit?->gambar)
+                            <label class="mt-2 flex items-center gap-2 text-[12px] text-[#4b5d5a]">
+                                <input type="checkbox" name="hapus_sampul" value="1"
+                                    class="rounded border-[#9aa9a6] text-[#17665E] focus:ring-[#17665E]">
+                                Hapus sampul saat ini
+                            </label>
+                        @endif
+                    </div>
+                </div>
+
+                @error('sampul')
+                    <p class="{{ $galat }}">{{ $message }}</p>
+                @enderror
+                @error('hapus_sampul')
+                    <p class="{{ $galat }}">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="mt-4 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
                 <div>
                     <label for="isi" class="text-[13px] text-[#12282A]">Isi Artikel</label>
                     <textarea id="isi" name="isi" rows="7" maxlength="20000"
-                        placeholder="Tulis isi artikel atau panduan di sini..."
-                        class="{{ $isian }}">{{ old('isi', $edit->isi ?? '') }}</textarea>
+                        placeholder="Tulis isi artikel atau panduan di sini..." class="{{ $isian }}">{{ old('isi', $edit->isi ?? '') }}</textarea>
                     @error('isi')
-                    <p class="{{ $galat }}">{{ $message }}</p> @enderror
+                        <p class="{{ $galat }}">{{ $message }}</p>
+                    @enderror
+                    <p class="mt-1 text-[11px] leading-4 text-[#6b7a77]">
+                        Format: <code>## Subjudul</code>, <code>- poin</code>, <code>1. langkah</code>, <code>&gt;
+                            catatan penting</code>, <code>**tebal**</code>. Pisahkan paragraf dengan satu baris kosong.
+                    </p>
                 </div>
 
                 <div class="flex gap-3">

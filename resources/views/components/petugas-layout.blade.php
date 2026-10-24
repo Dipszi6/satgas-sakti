@@ -4,8 +4,12 @@
     $items = [
         ['key' => 'dashboard', 'label' => 'Dashboard', 'href' => route('petugas.dashboard')],
         ['key' => 'laporan', 'label' => 'Daftar Laporan', 'href' => route('petugas.laporan.index')],
-        ['key' => 'kb', 'label' => 'Knowledge Base', 'href' => Route::has('petugas.kb.index') ? route('petugas.kb.index') : '#'],
-        ['key' => 'profil', 'label' => 'Profil Petugas', 'href' => route('profile.edit')],
+        [
+            'key' => 'kb',
+            'label' => 'Knowledge Base',
+            'href' => Route::has('petugas.kb.index') ? route('petugas.kb.index') : '#',
+        ],
+        ['key' => 'profil', 'label' => 'Profil Petugas', 'href' => route('petugas.profil.edit')],
     ];
     $aktif = 'border-[#d9ebe7] border-l-[3px] border-l-[#17665E] bg-[#E4F1EE] font-semibold text-[#17665E]';
     $biasa = 'border-[#e6ecea] bg-white text-[#12282A] hover:bg-[#F7FAF9]';
@@ -59,8 +63,13 @@
 
         <div class="flex items-center gap-3 text-[12px] text-[#6b7a77]">
             <span class="hidden sm:inline">{{ auth()->user()->name }}</span>
-            <span
-                class="flex h-8 w-8 items-center justify-center rounded-full bg-[#EEF3F2] text-[12px] font-semibold text-[#17665E]">{{ $inisial }}</span>
+            @if (auth()->user()->foto)
+                <img src="{{ route('petugas.profil.foto') }}?v={{ auth()->user()->updated_at->timestamp }}"
+                    alt="" class="h-8 w-8 rounded-full object-cover">
+            @else
+                <span
+                    class="flex h-8 w-8 items-center justify-center rounded-full bg-[#EEF3F2] text-[12px] font-semibold text-[#17665E]">{{ $inisial }}</span>
+            @endif
         </div>
     </header>
 

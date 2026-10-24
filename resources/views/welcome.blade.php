@@ -24,45 +24,28 @@
         [
             'judul' => 'Pelaporan',
             'desk' => 'Laporkan kejadian secara aman dan rahasia.',
-            'icon' => '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>'
+            'icon' => '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>',
         ],
         [
             'judul' => 'Pendampingan',
             'desk' => 'Dapatkan akses layanan pendampingan korban.',
-            'icon' => '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2c2.9 0 5 2 5 4.8"/>'
+            'icon' =>
+                '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.3"/><path d="M16 14.2c2.9 0 5 2 5 4.8"/>',
         ],
         [
             'judul' => 'Pusat Informasi',
             'desk' => 'Panduan, prosedur, dan edukasi seputar PPKS.',
-            'icon' => '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/>'
+            'icon' =>
+                '<path d="M12 6c-2-1.5-5-2-8-1.5v13c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5v-13C17 4 14 4.5 12 6z"/><path d="M12 6v13"/>',
         ],
         [
             'judul' => 'Chatbot AI',
             'desk' => 'Jawaban awal tentang prosedur dan layanan.',
-            'icon' => '<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>'
+            'icon' =>
+                '<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/><path d="M19 19c0 1.5-2 2.5-5 2.5"/>',
         ],
     ];
 
-    $informasi = [
-        [
-            'label' => 'Pengumuman',
-            'style' => 'bg-[#17665E] text-white border-[#17665E]',
-            'judul' => 'Layanan ChatBot AI kini tersedia di Satgas PPKS',
-            'tanggal' => '01 Oktober 2026'
-        ],
-        [
-            'label' => 'Edukasi',
-            'style' => 'bg-white text-[#17665E] border-[#17665E]',
-            'judul' => 'Mengenali bentuk kekerasan dan cara melapor yang aman',
-            'tanggal' => '28 September 2026'
-        ],
-        [
-            'label' => 'Berita',
-            'style' => 'bg-white text-[#1f2d2b] border-white',
-            'judul' => 'Sosialisasi pencegahan kekerasan seksual bagi mahasiswa baru',
-            'tanggal' => '20 September 2026'
-        ],
-    ];
 @endphp
 
 <body class="mx-auto max-w-[1440px] bg-white text-[#1f2d2b] antialiased">
@@ -135,8 +118,8 @@
                 {{-- Placeholder --}}
                 <div
                     class="flex aspect-[2/1] w-full shrink-0 flex-col items-center justify-center rounded-xl lg:aspect-auto lg:h-[234px] lg:w-[472px]">
-                     <img src="{{ asset('images/cta-ilustrasi.png') }}" alt="Ilustrasi pendampingan korban"
-                    class="h-auto w-full max-w-[472px] object-contain object-bottom lg:h-[234px] lg:w-[472px] lg:mr-[10px]">
+                    <img src="{{ asset('images/cta-ilustrasi.png') }}" alt="Ilustrasi pendampingan korban"
+                        class="h-auto w-full max-w-[472px] object-contain object-bottom lg:h-[234px] lg:w-[472px] lg:mr-[10px]">
                 </div>
 
                 <div class="lg:ml-[105px]">
@@ -160,11 +143,18 @@
         </section>
 
         {{-- INFORMASI  --}}
+        @php
+            $gayaLencana = [
+                'Pengumuman' => 'bg-[#17665E] text-white border-[#17665E]',
+                'Edukasi' => 'bg-white text-[#17665E] border-[#17665E]',
+                'Berita' => 'bg-white text-[#1f2d2b] border-white',
+            ];
+        @endphp
         <section id="informasi" class="bg-white py-12 lg:h-[492px] lg:pb-0 lg:pt-[62px]">
             <div class="mx-auto max-w-[1116px] px-6 lg:px-0">
                 <div class="mb-7 flex items-center justify-between">
                     <h2 class="text-[28px] font-semibold leading-9 text-[#12282A]">Informasi Terbaru</h2>
-                    <a href="{{ url('/informasi') }}"
+                    <a href="{{ route('informasi.index') }}"
                         class="inline-flex items-center gap-2 text-[15px] text-[#17665E] hover:underline">
                         Lihat Semua
                         <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
@@ -175,27 +165,41 @@
                 </div>
 
                 <div class="grid grid-cols-1 gap-[25px] md:grid-cols-3">
-                    @foreach ($informasi as $post)
-                        <article
-                            class="flex flex-col overflow-hidden rounded-xl border border-[#e6ecea] bg-white lg:h-[314px]">
-                            <div class="relative flex h-[156px] shrink-0 flex-col items-center justify-center bg-[#E4F1EE]">
+                    @forelse ($terbaru as $a)
+                        <a href="{{ route('informasi.show', $a) }}"
+                            class="group flex flex-col overflow-hidden rounded-xl border border-[#e6ecea] bg-white transition hover:shadow-md lg:h-[314px]">
+                            <div
+                                class="relative flex h-[156px] shrink-0 flex-col items-center justify-center overflow-hidden bg-[#E4F1EE]">
+                                @if ($a->gambar)
+                                    <img src="{{ $a->sampulUrl() }}" alt="" loading="lazy"
+                                        class="absolute inset-0 h-full w-full object-cover">
+                                @else
+                                    <svg class="h-[40px] w-[46px] text-[#A9CBC5]" viewBox="0 0 56 48"
+                                        fill="currentColor">
+                                        <circle cx="46" cy="8" r="6" />
+                                        <path d="M0 46l20-26 12 14 8-9 16 21z" />
+                                    </svg>
+                                    <span class="mt-2 text-[13px] text-[#4b5d5a]">Ilustrasi Image</span>
+                                @endif
                                 <span
-                                    class="absolute left-[18px] top-[14px] rounded-full border px-3 py-[2px] text-[12px] {{ $post['style'] }}">
-                                    {{ $post['label'] }}
+                                    class="absolute left-[18px] top-[14px] rounded-full border px-3 py-[2px] text-[12px] {{ $gayaLencana[$a->kategori] ?? 'bg-white text-[#17665E] border-[#17665E]' }}">
+                                    {{ $a->kategori }}
                                 </span>
-                                <svg class="h-[40px] w-[46px] text-[#A9CBC5]" viewBox="0 0 56 48" fill="currentColor">
-                                    <circle cx="46" cy="8" r="6" />
-                                    <path d="M0 46l20-26 12 14 8-9 16 21z" />
-                                </svg>
-                                <span class="mt-2 text-[13px] text-[#4b5d5a]">Ilustrasi Image</span>
                             </div>
                             <div class="flex flex-1 flex-col justify-between px-5 pb-4 pt-5">
-                                <h3 class="text-[15px] font-semibold leading-[24px] text-[#12282A]">{{ $post['judul'] }}
-                                </h3>
-                                <p class="text-right text-[12px] text-[#6b7a77]">{{ $post['tanggal'] }}</p>
+                                <h3
+                                    class="line-clamp-3 text-[15px] font-semibold leading-[24px] text-[#12282A] group-hover:text-[#17665E]">
+                                    {{ $a->judul }}</h3>
+                                <p class="text-right text-[12px] text-[#6b7a77]">
+                                    {{ $a->published_at->translatedFormat('d F Y') }}</p>
                             </div>
-                        </article>
-                    @endforeach
+                        </a>
+                    @empty
+                        <p
+                            class="rounded-xl border border-[#e6ecea] bg-[#F3F6F5] px-6 py-12 text-center text-[14px] text-[#6b7a77] md:col-span-3">
+                            Belum ada informasi yang dipublikasikan.
+                        </p>
+                    @endforelse
                 </div>
             </div>
         </section>
@@ -224,16 +228,18 @@
                     <h4 class="text-[15px] font-semibold text-[#12282A]">Hubungi Kami</h4>
                     <ul class="mt-3 space-y-2 text-[13px] text-[#4b5d5a]">
                         <li class="flex items-center gap-2">
-                            <svg class="h-4 w-4 text-[#17665E]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="h-4 w-4 text-[#17665E]" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
                                 <path
                                     d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />
                             </svg>
                             0812-3456-7890
                         </li>
                         <li class="flex items-center gap-2">
-                            <svg class="h-4 w-4 text-[#17665E]" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                            <svg class="h-4 w-4 text-[#17665E]" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                                stroke-linejoin="round">
                                 <rect x="3" y="5" width="18" height="14" rx="2" />
                                 <path d="M3 7l9 6 9-6" />
                             </svg>

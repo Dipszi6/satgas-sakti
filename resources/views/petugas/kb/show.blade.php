@@ -12,18 +12,18 @@
         <h1 class="mt-3 text-[28px] font-semibold leading-tight text-[#12282A]">{{ $artikel->judul }}</h1>
         <p class="mt-1 text-[12px] text-[#6b7a77]">
             Diperbarui {{ $artikel->updated_at->translatedFormat('d F Y, H:i') }} WIB
-            @if ($artikel->penulis) · oleh {{ $artikel->penulis->name }} @endif
+            @if ($artikel->penulis)
+                · oleh {{ $artikel->penulis->name }}
+            @endif
         </p>
 
-        @if ($artikel->status !== 'published')
-            <p class="mt-4 rounded-md bg-[#FDF3E3] px-4 py-2.5 text-[12px] text-[#7a4a00]">
-                Ini pratinjau. Artikel belum tampil di halaman publik.
-            </p>
+        @if ($artikel->gambar)
+            <img src="{{ $artikel->sampulUrl() }}" alt="" class="mt-5 h-[260px] w-full rounded-xl object-cover">
         @endif
 
-        <article
-            class="mt-6 whitespace-pre-line rounded-xl border border-[#e6ecea] bg-white p-6 text-[14px] leading-7 text-[#12282A]">
-            {{ $artikel->isi }}</article>
+        <article class="mt-6 rounded-xl border border-[#e6ecea] bg-white p-6">
+            <x-isi-artikel :html="$artikel->isiHtml()" />
+        </article>
 
         <div class="mt-5">
             <a href="{{ route('petugas.kb.index', ['edit' => $artikel->id]) }}#form-artikel"

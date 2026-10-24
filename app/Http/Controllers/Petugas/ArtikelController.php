@@ -52,6 +52,7 @@ class ArtikelController extends Controller
         $artikel->ringkasan = ArtikelKb::buatRingkasan($data['isi']);
         $artikel->penulis_id = auth()->id();
         $this->terapkanStatus($artikel, $data['status']);
+        $this->terapkanSampul($request, $artikel);
         $artikel->save();
 
         AuditLog::catat('artikel_dibuat', null, $artikel->judul, ['id' => $artikel->id, 'status' => $artikel->status]);
@@ -68,6 +69,7 @@ class ArtikelController extends Controller
         $artikel->slug = ArtikelKb::buatSlug($data['judul'], $artikel->id);
         $artikel->ringkasan = ArtikelKb::buatRingkasan($data['isi']);
         $this->terapkanStatus($artikel, $data['status']);
+        $this->terapkanSampul($request, $artikel);
         $artikel->save();
 
         AuditLog::catat('artikel_diubah', null, $artikel->judul, ['id' => $artikel->id, 'status' => $artikel->status]);
@@ -106,6 +108,7 @@ class ArtikelController extends Controller
 
         $judul = $artikel->judul;
         $id = $artikel->id;
+        $artikel->hapusSampul();
         $artikel->delete();
 
         AuditLog::catat('artikel_dihapus', null, $judul, ['id' => $id]);
@@ -120,10 +123,28 @@ class ArtikelController extends Controller
             'kategori' => ['required', Rule::in(config('satgas.kategori_artikel'))],
             'status' => ['required', Rule::in(['draft', 'published'])],
             'isi' => ['required', 'string', 'min:20', 'max:20000'],
-        ], [], [
+        ], [
+            'sampul.image' => 'Berkas harus berupa gambar.',
+            'sampul.mimes' => 'Sampul harus berformat JPG, PNG, atau WebP.',
+            'sampul.max' => 'Ukuran sampul maksimal 2 MB.',
+            'sampul.dimensions' => 'Dimensi gambar maksimal 4000 x 4000 piksel.',
+        ], [
             'judul' => 'judul artikel',
             'isi' => 'isi artikel',
+            'sampul' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048', 'dimensions:max_width=4000,max_height=4000'],
+            'hapus_sampul' => ['nullable', 'boolean'],
         ]);
+    }
+
+    private function terapkanSampul(Request $request, ArtikelKb $artikel): void
+    {
+        if ($request->boolean('hapus_sampul')) {
+            $artikel->hapusSampul();
+        }
+
+        if ($request->hasFile('sampul')) {
+            $artikel->simpanSampul($request->file('sampul'));
+        }
     }
 
     private function terapkanStatus(ArtikelKb $artikel, string $status): void

@@ -1,15 +1,22 @@
 <?php
 
+use App\Http\Controllers\BerandaController;
+use App\Http\Controllers\InformasiController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LacakController;
 use App\Http\Controllers\Petugas\ArtikelController;
+use App\Http\Controllers\Petugas\ProfilController;
 use App\Http\Controllers\Ketua\DashboardController as KetuaDashboardController;
 use App\Http\Controllers\Petugas\LaporanController as PetugasLaporanController;
 use App\Http\Controllers\Petugas\DashboardController as PetugasDashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', fn() => view('welcome'))->name('home');
+
+Route::get('/', BerandaController::class)->name('home');
+Route::get('/informasi', [InformasiController::class, 'index'])->name('informasi.index');
+Route::get('/informasi/sampul/{artikel}', [InformasiController::class, 'sampul'])->name('informasi.sampul');
+Route::get('/informasi/{artikel:slug}', [InformasiController::class, 'show'])->name('informasi.show');
 
 Route::prefix('laporan')->name('laporan.')->group(function () {
     Route::get('/buat', [LaporanController::class, 'metode'])->name('create');
@@ -42,7 +49,6 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
 Route::middleware(['auth', 'role:petugas'])
@@ -65,6 +71,13 @@ Route::middleware(['auth', 'role:petugas'])
             Route::patch('/{artikel}/arsip', [ArtikelController::class, 'arsipkan'])->name('arsip');
             Route::patch('/{artikel}/pulihkan', [ArtikelController::class, 'pulihkan'])->name('pulihkan');
             Route::delete('/{artikel}', [ArtikelController::class, 'destroy'])->name('destroy');
+        });
+
+        Route::prefix('profil')->name('profil.')->group(function () {
+            Route::get('/', [ProfilController::class, 'edit'])->name('edit');
+            Route::patch('/', [ProfilController::class, 'update'])->name('update');
+            Route::post('/foto', [ProfilController::class, 'ubahFoto'])->name('foto.ubah');
+            Route::get('/foto', [ProfilController::class, 'foto'])->name('foto');
         });
     });
 
