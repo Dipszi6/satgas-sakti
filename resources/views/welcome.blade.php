@@ -276,6 +276,7 @@
         </div>
     </footer>
 
+    <x-publik.quick-exit />
 </body>
 
 </html>
