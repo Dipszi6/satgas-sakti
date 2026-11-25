@@ -128,7 +128,7 @@
                         Tanyakan prosedur pelaporan, layanan pendampingan, dan informasi umum PPKS kepada Chatbot AI
                         kapan saja.
                     </p>
-                    <a href="{{ url('/chatbot') }}"
+                    <a href="{{ route('chatbot') }}"
                         class="mt-5 inline-flex h-[47px] w-[197px] items-center justify-center gap-2 rounded-md bg-[#17665E] text-[15px] font-medium text-white transition hover:bg-[#0f4f49]">
                         <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
                             stroke-linecap="round" stroke-linejoin="round">

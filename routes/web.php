@@ -9,6 +9,7 @@ use App\Http\Controllers\Petugas\ProfilController;
 use App\Http\Controllers\Ketua\DashboardController as KetuaDashboardController;
 use App\Http\Controllers\Petugas\LaporanController as PetugasLaporanController;
 use App\Http\Controllers\Petugas\DashboardController as PetugasDashboardController;
+use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -41,6 +42,10 @@ Route::prefix('laporan')->name('laporan.')->group(function () {
         ->middleware('throttle:10,1')
         ->name('lengkapi');
 });
+
+Route::get('/chatbot', [ChatbotController::class, 'index'])->name('chatbot');
+Route::post('/chatbot/tanya', [ChatbotController::class, 'tanya'])
+    ->name('chatbot.tanya');
 
 Route::middleware('auth')->group(function () {
 
