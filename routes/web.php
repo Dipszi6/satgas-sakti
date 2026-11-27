@@ -6,9 +6,13 @@ use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\LacakController;
 use App\Http\Controllers\Petugas\ArtikelController;
 use App\Http\Controllers\Petugas\ProfilController;
-use App\Http\Controllers\Ketua\DashboardController as KetuaDashboardController;
 use App\Http\Controllers\Petugas\LaporanController as PetugasLaporanController;
 use App\Http\Controllers\Petugas\DashboardController as PetugasDashboardController;
+use App\Http\Controllers\Ketua\DashboardController as KetuaDashboardController;
+use App\Http\Controllers\Ketua\PemantauanController as KetuaPemantauanController;
+use App\Http\Controllers\Ketua\ProfilController as KetuaProfilController;
+use App\Http\Controllers\Ketua\RiwayatController as KetuaRiwayatController;
+use App\Http\Controllers\Ketua\StatistikController as KetuaStatistikController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -89,6 +93,15 @@ Route::middleware(['auth', 'role:petugas'])
 Route::middleware(['auth', 'role:ketua_satgas'])
     ->prefix('ketua')->name('ketua.')->group(function () {
         Route::get('/dashboard', [KetuaDashboardController::class, 'index'])->name('dashboard');
+
+        Route::get('/pemantauan', [KetuaPemantauanController::class, 'index'])->name('pemantauan');
+        Route::get('/pemantauan/{laporan}', [KetuaPemantauanController::class, 'show'])->name('laporan.show');
+
+        Route::get('/statistik', [KetuaStatistikController::class, 'index'])->name('statistik');
+        Route::get('/riwayat', [KetuaRiwayatController::class, 'index'])->name('riwayat');
+
+        Route::get('/profil', [KetuaProfilController::class, 'edit'])->name('profil.edit');
+        Route::patch('/profil', [KetuaProfilController::class, 'update'])->name('profil.update');
     });
 
 require __DIR__ . '/auth.php';

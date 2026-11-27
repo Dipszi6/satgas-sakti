@@ -145,6 +145,7 @@ class Laporan extends Model
             })
             ->when($f['status'] ?? null, fn($q, $s) => $q->where('status', $s))
             ->when($f['kategori'] ?? null, fn($q, $k) => $q->where('kategori', $k))
+            ->when($f['petugas'] ?? null, fn($q, $p) => $q->where('petugas_id', $p))
             ->when($f['tanggal'] ?? null, function ($q, $t) {
                 match ($t) {
                     'hari_ini' => $q->whereDate('created_at', today()),
@@ -190,5 +191,15 @@ class Laporan extends Model
     public function pendampingan(): HasMany
     {
         return $this->hasMany(Pendampingan::class);
+    }
+
+    public static function ringkasan(): array
+    {
+        return [
+            'total'    => static::count(),
+            'baru'     => static::where('status', 'diterima')->count(),
+            'diproses' => static::whereIn('status', ['perlu_dilengkapi', 'terverifikasi', 'investigasi', 'tindak_lanjut'])->count(),
+            'selesai'  => static::where('status', 'selesai')->count(),
+        ];
     }
 }
