@@ -3,8 +3,10 @@
     $judul = 'text-[16px] font-semibold text-[#12282A]';
     $label = 'text-[11px] text-[#6b7a77]';
     $nilai = 'mt-0.5 text-[13px] text-[#12282A]';
-    $input = 'mt-1.5 w-full rounded-md border border-[#dfe7e5] bg-white px-3 py-2 text-[13px] focus:border-[#17665E] focus:outline-none focus:ring-1 focus:ring-[#17665E]';
-    $tombol = 'mt-3 h-[40px] w-full rounded-md bg-[#17665E] text-[13px] font-medium text-white transition hover:bg-[#0f4f49]';
+    $input =
+        'mt-1.5 w-full rounded-md border border-[#dfe7e5] bg-white px-3 py-2 text-[13px] focus:border-[#17665E] focus:outline-none focus:ring-1 focus:ring-[#17665E]';
+    $tombol =
+        'mt-3 h-[40px] w-full rounded-md bg-[#17665E] text-[13px] font-medium text-white transition hover:bg-[#0f4f49]';
     $galat = 'mt-1 text-[12px] text-[#b42318]';
     $berikut = \App\Models\Laporan::TRANSISI[$laporan->status];
     $warnaUrgensi = [
@@ -30,6 +32,31 @@
         <div class="mt-4 rounded-lg border border-[#CFE7E1] bg-[#E4F1EE] px-4 py-3 text-[13px] text-[#17665E]"
             role="status">
             {{ session('sukses') }}
+        </div>
+    @endif
+
+    @if (session('pin_baru'))
+        <div class="mt-4 rounded-xl border border-[#f3d9a8] bg-[#FDF3E3] p-5" role="status" x-data="{
+            tersalin: false,
+            salin() {
+                navigator.clipboard.writeText(@js(session('pin_baru')));
+                this.tersalin = true;
+                setTimeout(() => this.tersalin = false, 2000);
+            }
+        }">
+            <p class="text-[14px] font-semibold text-[#7a4a00]">PIN baru berhasil dibuat.</p>
+            <p class="mt-1 text-[12px] leading-5 text-[#7a4a00]">
+                Sampaikan PIN ini kepada pelapor lewat kontak yang ia berikan, bersama Ticket ID
+                <b>{{ $laporan->ticket_id }}</b>.
+                PIN lama tidak berlaku lagi, dan halaman ini hanya menampilkan PIN baru sekali.
+            </p>
+            <p class="mt-3 font-mono text-[28px] font-bold tracking-[0.3em] text-[#12282A]">{{ session('pin_baru') }}
+            </p>
+            <button type="button" @click="salin()"
+                class="mt-2 rounded-md border border-[#7a4a00] bg-white px-5 py-1.5 text-[12px] font-medium text-[#7a4a00] transition hover:bg-[#FDF3E3]">
+                <span x-show="!tersalin">Salin PIN</span>
+                <span x-show="tersalin" x-cloak>Tersalin</span>
+            </button>
         </div>
     @endif
 
@@ -106,6 +133,22 @@
                             <dd class="{{ $nilai }} break-all">{{ $laporan->kontak_email ?? '-' }}</dd>
                         </div>
                     </dl>
+                    @if ($laporan->bisaResetPin())
+                        <div class="mt-4 border-t border-[#e6ecea] pt-4">
+                            <p class="text-[12px] font-medium text-[#12282A]">Pelapor lupa PIN pelacakan?</p>
+                            <p class="mt-0.5 text-[11px] leading-4 text-[#6b7a77]">
+                                Pastikan identitasnya sudah diverifikasi lewat kontak di atas sebelum membuat PIN baru.
+                            </p>
+                            <form method="POST" action="{{ route('petugas.laporan.reset-pin', $laporan) }}"
+                                onsubmit="return confirm('Buat PIN baru untuk laporan ini? PIN lama langsung tidak berlaku. Lanjutkan hanya jika identitas pelapor sudah diverifikasi.')">
+                                @csrf
+                                <button type="submit"
+                                    class="mt-2 h-[38px] rounded-md border border-[#17665E] bg-white px-6 text-[12px] font-medium text-[#17665E] transition hover:bg-[#E4F1EE]">
+                                    Reset PIN
+                                </button>
+                            </form>
+                        </div>
+                    @endif
                 </section>
             @endunless
 
@@ -116,7 +159,9 @@
                         <div class="min-w-0">
                             <p class="truncate text-[13px] text-[#12282A]">{{ $b->nama_asli }}</p>
                             <p class="text-[11px] text-[#6b7a77]">
-                                {{ strtoupper(pathinfo($b->nama_asli, PATHINFO_EXTENSION)) }} · {{ number_format($b->ukuran / 1024, 0, ',', '.') }} KB · diunggah {{ $b->created_at->translatedFormat('d M Y, H:i') }}
+                                {{ strtoupper(pathinfo($b->nama_asli, PATHINFO_EXTENSION)) }} ·
+                                {{ number_format($b->ukuran / 1024, 0, ',', '.') }} KB · diunggah
+                                {{ $b->created_at->translatedFormat('d M Y, H:i') }}
                             </p>
                         </div>
                         <a href="{{ route('petugas.laporan.bukti', [$laporan, $b]) }}"
@@ -138,7 +183,8 @@
                                 {{ \App\Models\Laporan::LABEL_PETUGAS[$r->status_ke] ?? $r->status_ke }}
                             </p>
                             <p class="text-[11px] text-[#6b7a77]">
-                                {{ $r->created_at->translatedFormat('d F Y, H:i') }} WIB · oleh {{ $r->user?->name ?? ($r->status_dari === 'perlu_dilengkapi' && $r->status_ke === 'diterima' ? 'Pelapor' : 'Sistem') }}
+                                {{ $r->created_at->translatedFormat('d F Y, H:i') }} WIB · oleh
+                                {{ $r->user?->name ?? ($r->status_dari === 'perlu_dilengkapi' && $r->status_ke === 'diterima' ? 'Pelapor' : 'Sistem') }}
                             </p>
                             @if ($r->keterangan)
                                 <p class="mt-1 text-[12px] text-[#4b5d5a]">{{ $r->keterangan }}</p>
@@ -172,11 +218,12 @@
                             <p class="{{ $galat }}">{{ $errors->getBag('status')->first('status') }}</p>
                         @endif
 
-                        <label for="keterangan" class="mt-3 block text-[12px] text-[#12282A]">Keterangan untuk pelapor <span
-                                class="text-[#6b7a77]">(opsional)</span></label>
+                        <label for="keterangan" class="mt-3 block text-[12px] text-[#12282A]">Keterangan untuk pelapor
+                            <span class="text-[#6b7a77]">(opsional)</span></label>
                         <textarea id="keterangan" name="keterangan" rows="2" maxlength="200" class="{{ $input }}"
                             placeholder="Tampil di riwayat penanganan pelapor.">{{ old('keterangan') }}</textarea>
-                        <p class="mt-1 text-[11px] text-[#6b7a77]">Jangan cantumkan data pribadi. Teks ini dapat dilihat
+                        <p class="mt-1 text-[11px] text-[#6b7a77]">Jangan cantumkan data pribadi. Teks ini dapat
+                            dilihat
                             siapa pun yang memegang Ticket ID dan PIN.</p>
                         @if ($errors->getBag('status')->has('keterangan'))
                             <p class="{{ $galat }}">{{ $errors->getBag('status')->first('keterangan') }}</p>
@@ -185,7 +232,8 @@
                         <button type="submit" class="{{ $tombol }}">Simpan Status</button>
                     </form>
                 @else
-                    <p class="mt-3 text-[13px] text-[#6b7a77]">Laporan sudah selesai. Tidak ada perubahan status lagi.</p>
+                    <p class="mt-3 text-[13px] text-[#6b7a77]">Laporan sudah selesai. Tidak ada perubahan status lagi.
+                    </p>
                 @endif
             </section>
 
@@ -219,8 +267,7 @@
                 <form method="POST" action="{{ route('petugas.laporan.pesan', $laporan) }}" class="mt-3">
                     @csrf
                     <textarea name="pesan" rows="3" maxlength="2000" class="{{ $input }}"
-                        placeholder="Tulis informasi untuk pelapor..."
-                        aria-label="Informasi untuk pelapor">{{ old('pesan') }}</textarea>
+                        placeholder="Tulis informasi untuk pelapor..." aria-label="Informasi untuk pelapor">{{ old('pesan') }}</textarea>
                     @if ($errors->getBag('pesan')->has('pesan'))
                         <p class="{{ $galat }}">{{ $errors->getBag('pesan')->first('pesan') }}</p>
                     @endif
@@ -230,12 +277,16 @@
                 @if ($laporan->pesan->isNotEmpty())
                     <ul class="mt-4 space-y-3 border-t border-[#e6ecea] pt-4">
                         @foreach ($laporan->pesan->reverse() as $p)
-                            <li class="rounded-lg px-3 py-2 {{ $p->pengirim === 'pelapor' ? 'bg-[#FDF3E3]' : 'bg-[#F3F6F5]' }}">
-                                <p class="text-[10px] font-semibold {{ $p->pengirim === 'pelapor' ? 'text-[#8a4b00]' : 'text-[#17665E]' }}">
-                                    {{ $p->pengirim === 'pelapor' ? 'Pelapor' : ($p->user?->name ?? 'Petugas') }}
+                            <li
+                                class="rounded-lg px-3 py-2 {{ $p->pengirim === 'pelapor' ? 'bg-[#FDF3E3]' : 'bg-[#F3F6F5]' }}">
+                                <p
+                                    class="text-[10px] font-semibold {{ $p->pengirim === 'pelapor' ? 'text-[#8a4b00]' : 'text-[#17665E]' }}">
+                                    {{ $p->pengirim === 'pelapor' ? 'Pelapor' : $p->user?->name ?? 'Petugas' }}
                                 </p>
-                                <p class="mt-0.5 whitespace-pre-line text-[12px] leading-5 text-[#12282A]">{{ $p->isi }}</p>
-                                <p class="mt-0.5 text-[10px] text-[#9aa9a6]">{{ $p->created_at->translatedFormat('d F Y, H:i') }} WIB</p>
+                                <p class="mt-0.5 whitespace-pre-line text-[12px] leading-5 text-[#12282A]">
+                                    {{ $p->isi }}</p>
+                                <p class="mt-0.5 text-[10px] text-[#9aa9a6]">
+                                    {{ $p->created_at->translatedFormat('d F Y, H:i') }} WIB</p>
                             </li>
                         @endforeach
                     </ul>
@@ -250,8 +301,7 @@
                 <form method="POST" action="{{ route('petugas.laporan.catatan', $laporan) }}" class="mt-3">
                     @csrf
                     <textarea name="catatan" rows="3" maxlength="5000" class="{{ $input }}"
-                        placeholder="Tulis catatan penanganan..."
-                        aria-label="Catatan internal">{{ old('catatan') }}</textarea>
+                        placeholder="Tulis catatan penanganan..." aria-label="Catatan internal">{{ old('catatan') }}</textarea>
                     @if ($errors->getBag('catatan')->has('catatan'))
                         <p class="{{ $galat }}">{{ $errors->getBag('catatan')->first('catatan') }}</p>
                     @endif
@@ -262,8 +312,10 @@
                     <ul class="mt-4 space-y-3 border-t border-[#e6ecea] pt-4">
                         @foreach ($laporan->caseNotes as $c)
                             <li>
-                                <p class="whitespace-pre-line text-[12px] leading-5 text-[#12282A]">{{ $c->isi }}</p>
-                                <p class="text-[10px] text-[#9aa9a6]">{{ $c->created_at->translatedFormat('d F Y, H:i') }} WIB ·
+                                <p class="whitespace-pre-line text-[12px] leading-5 text-[#12282A]">
+                                    {{ $c->isi }}</p>
+                                <p class="text-[10px] text-[#9aa9a6]">
+                                    {{ $c->created_at->translatedFormat('d F Y, H:i') }} WIB ·
                                     {{ $c->user?->name ?? 'Petugas' }}</p>
                             </li>
                         @endforeach

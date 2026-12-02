@@ -13,6 +13,7 @@ use App\Http\Controllers\Ketua\PemantauanController as KetuaPemantauanController
 use App\Http\Controllers\Ketua\ProfilController as KetuaProfilController;
 use App\Http\Controllers\Ketua\RiwayatController as KetuaRiwayatController;
 use App\Http\Controllers\Ketua\StatistikController as KetuaStatistikController;
+use App\Http\Controllers\Ketua\PetugasController as KetuaPetugasController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -71,6 +72,9 @@ Route::middleware(['auth', 'role:petugas'])
         Route::post('/laporan/{laporan}/catatan', [PetugasLaporanController::class, 'tambahCatatan'])->name('laporan.catatan');
         Route::post('/laporan/{laporan}/pesan', [PetugasLaporanController::class, 'kirimPesan'])->name('laporan.pesan');
         Route::get('/laporan/{laporan}/bukti/{bukti}', [PetugasLaporanController::class, 'unduhBukti'])->name('laporan.bukti');
+        Route::post('/laporan/{laporan}/reset-pin', [PetugasLaporanController::class, 'resetPin'])
+            ->middleware('throttle:10,1')
+            ->name('laporan.reset-pin');
 
         Route::prefix('knowledge-base')->name('kb.')->group(function () {
             Route::get('/', [ArtikelController::class, 'index'])->name('index');
@@ -99,7 +103,13 @@ Route::middleware(['auth', 'role:ketua_satgas'])
 
         Route::get('/statistik', [KetuaStatistikController::class, 'index'])->name('statistik');
         Route::get('/riwayat', [KetuaRiwayatController::class, 'index'])->name('riwayat');
-
+        Route::prefix('petugas')->name('petugas.')->group(function () {
+            Route::get('/', [KetuaPetugasController::class, 'index'])->name('index');
+            Route::post('/', [KetuaPetugasController::class, 'store'])->name('store');
+            Route::put('/{petugas}', [KetuaPetugasController::class, 'update'])->name('update');
+            Route::patch('/{petugas}/status', [KetuaPetugasController::class, 'ubahStatus'])->name('status');
+            Route::post('/{petugas}/reset-sandi', [KetuaPetugasController::class, 'resetSandi'])->name('reset');
+        });
         Route::get('/profil', [KetuaProfilController::class, 'edit'])->name('profil.edit');
         Route::patch('/profil', [KetuaProfilController::class, 'update'])->name('profil.update');
     });

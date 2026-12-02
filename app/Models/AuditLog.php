@@ -29,14 +29,20 @@ class AuditLog extends Model
         'artikel_dipulihkan'  => 'Memulihkan artikel Knowledge Base',
         'artikel_dihapus'     => 'Menghapus draf artikel',
         'profil_diubah'       => 'Memperbarui profil akun',
+        'petugas_dibuat'        => 'Membuat akun petugas',
+        'petugas_diubah'        => 'Mengubah data petugas',
+        'petugas_dinonaktifkan' => 'Menonaktifkan akun petugas',
+        'petugas_diaktifkan'    => 'Mengaktifkan akun petugas',
+        'sandi_direset'         => 'Mereset kata sandi petugas',
+        'pin_direset' => 'Mereset PIN pelacakan',
     ];
 
     public const KELOMPOK = [
-        'laporan'    => ['label' => 'Akses & Laporan',   'aksi' => ['laporan_dibuat', 'laporan_dilihat', 'laporan_ditinjau', 'bukti_diunduh', 'pelapor_melengkapi']],
+        'laporan' => ['label' => 'Akses & Laporan', 'aksi' => ['laporan_dibuat', 'laporan_dilihat', 'laporan_ditinjau', 'bukti_diunduh', 'pelapor_melengkapi', 'pin_direset']],
         'status'     => ['label' => 'Status & Urgensi',  'aksi' => ['status_diubah', 'urgensi_diubah']],
         'komunikasi' => ['label' => 'Catatan & Pesan',   'aksi' => ['catatan_ditambah', 'pesan_dikirim']],
         'artikel'    => ['label' => 'Knowledge Base',    'aksi' => ['artikel_dibuat', 'artikel_diubah', 'artikel_diarsipkan', 'artikel_dipulihkan', 'artikel_dihapus']],
-        'akun'       => ['label' => 'Akun',              'aksi' => ['profil_diubah']],
+        'akun' => ['label' => 'Akun', 'aksi' => ['profil_diubah', 'petugas_dibuat', 'petugas_diubah', 'petugas_dinonaktifkan', 'petugas_diaktifkan', 'sandi_direset']],
     ];
 
     protected function casts(): array

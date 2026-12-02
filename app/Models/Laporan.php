@@ -6,8 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+
 
 use Illuminate\Support\Str;
 
@@ -201,5 +204,26 @@ class Laporan extends Model
             'diproses' => static::whereIn('status', ['perlu_dilengkapi', 'terverifikasi', 'investigasi', 'tindak_lanjut'])->count(),
             'selesai'  => static::where('status', 'selesai')->count(),
         ];
+    }
+
+    public function bisaResetPin(): bool
+    {
+        return ! $this->is_anonim && $this->dianonimkan_at === null;
+    }
+
+    public function resetPin(): string
+    {
+        if (! $this->bisaResetPin()) {
+            throw new \LogicException('Laporan ini tidak dapat direset PIN-nya.');
+        }
+
+        $pin = self::buatPin();
+
+        $this->pin_hash = Hash::make($pin);
+        $this->save();
+
+        RateLimiter::clear('lacak:' . sha1($this->ticket_id));
+
+        return $pin;
     }
 }

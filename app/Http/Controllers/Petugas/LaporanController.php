@@ -46,7 +46,9 @@ class LaporanController extends Controller
             AuditLog::catat('laporan_dilihat', $laporan->id);
         }
 
-        return view('petugas.laporan.show', compact('laporan'));
+        return response()
+            ->view('petugas.laporan.show', compact('laporan'))
+            ->header('Cache-Control', 'no-store');
     }
 
     public function ubahStatus(Request $request, Laporan $laporan)
@@ -145,6 +147,17 @@ class LaporanController extends Controller
         AuditLog::catat('pesan_dikirim', $laporan->id);
 
         return redirect()->route('petugas.laporan.show', $laporan)->with('sukses', 'Informasi dikirim ke pelapor.');
+    }
+
+    public function resetPin(Laporan $laporan)
+    {
+        abort_unless($laporan->bisaResetPin(), 403);
+
+        $pin = $laporan->resetPin();
+
+        AuditLog::catat('pin_direset', $laporan->id);
+
+        return redirect()->route('petugas.laporan.show', $laporan)->with('pin_baru', $pin);
     }
 
     public function unduhBukti(Laporan $laporan, LaporanBukti $bukti)
