@@ -299,7 +299,7 @@ TEKS;
             $pakai = collect($n[0])->map(fn($x) => (int) $x - 1)->filter(fn($i) => $artikel->has($i))->unique();
             $dipakai = $artikel->values()->filter(fn($a, $i) => $pakai->contains($i));
         } else {
-            $dipakai = $artikel->take(1);  
+            $dipakai = $artikel->take(1);
         }
 
         return [

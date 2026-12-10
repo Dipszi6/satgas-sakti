@@ -117,6 +117,8 @@ class LaporanController extends Controller
 
     public function tambahCatatan(Request $request, Laporan $laporan)
     {
+        abort_if($laporan->dianonimkan_at, 403, 'Laporan ini sudah dianonimkan.');
+
         $data = $request->validateWithBag('catatan', [
             'catatan' => ['required', 'string', 'max:5000'],
         ]);
@@ -133,6 +135,8 @@ class LaporanController extends Controller
 
     public function kirimPesan(Request $request, Laporan $laporan)
     {
+        abort_if($laporan->dianonimkan_at, 403, 'Laporan ini sudah dianonimkan.');
+        
         $data = $request->validateWithBag('pesan', [
             'pesan' => ['required', 'string', 'max:2000'],
         ]);

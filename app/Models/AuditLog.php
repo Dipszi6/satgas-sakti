@@ -35,6 +35,7 @@ class AuditLog extends Model
         'petugas_diaktifkan'    => 'Mengaktifkan akun petugas',
         'sandi_direset'         => 'Mereset kata sandi petugas',
         'pin_direset' => 'Mereset PIN pelacakan',
+        'laporan_dianonimkan' => 'Anonimisasi otomatis (retensi)',
     ];
 
     public const KELOMPOK = [

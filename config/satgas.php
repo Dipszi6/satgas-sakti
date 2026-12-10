@@ -66,6 +66,8 @@ return [
             'disekap',
         ],
     ],
+    
+    'retensi_bulan' => (int) env('RETENSI_BULAN', 12),
 
     'quick_exit_url' => env('QUICK_EXIT_URL', 'https://www.google.com'),
 ];

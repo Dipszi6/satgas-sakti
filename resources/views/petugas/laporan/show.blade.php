@@ -35,6 +35,15 @@
         </div>
     @endif
 
+    @if ($laporan->dianonimkan_at)
+        <div class="mt-4 rounded-lg border border-[#e1e7e5] bg-[#F3F6F5] px-4 py-3 text-[13px] text-[#4b5d5a]"
+            role="status">
+            Data pribadi pada laporan ini telah dianonimkan pada
+            {{ $laporan->dianonimkan_at->translatedFormat('d F Y') }}
+            sesuai kebijakan retensi. Bukti, pesan, dan catatan sudah dihapus.
+        </div>
+    @endif
+
     @if (session('pin_baru'))
         <div class="mt-4 rounded-xl border border-[#f3d9a8] bg-[#FDF3E3] p-5" role="status" x-data="{
             tersalin: false,
