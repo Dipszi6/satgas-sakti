@@ -16,6 +16,7 @@ use App\Http\Controllers\Ketua\StatistikController as KetuaStatistikController;
 use App\Http\Controllers\Ketua\PetugasController as KetuaPetugasController;
 use App\Http\Controllers\ChatbotController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\FaqController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -23,6 +24,7 @@ Route::get('/', BerandaController::class)->name('home');
 Route::get('/informasi', [InformasiController::class, 'index'])->name('informasi.index');
 Route::get('/informasi/sampul/{artikel}', [InformasiController::class, 'sampul'])->name('informasi.sampul');
 Route::get('/informasi/{artikel:slug}', [InformasiController::class, 'show'])->name('informasi.show');
+Route::get('/faq', FaqController::class)->name('faq');
 
 Route::prefix('laporan')->name('laporan.')->group(function () {
     Route::get('/buat', [LaporanController::class, 'metode'])->name('create');

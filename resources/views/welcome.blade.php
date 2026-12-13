@@ -220,7 +220,7 @@
                         <li><a href="{{ url('/login') }}" class="hover:text-[#17665E]">Login</a></li>
                         <li><a href="#layanan" class="hover:text-[#17665E]">Layanan</a></li>
                         <li><a href="#informasi" class="hover:text-[#17665E]">Informasi</a></li>
-                        <li><a href="#faq" class="hover:text-[#17665E]">FAQ</a></li>
+                        <li><a href="{{ route('faq') }}" class="hover:text-[#17665E]">FAQ</a></li>
                     </ul>
                 </div>
 

@@ -22,8 +22,7 @@
             <div>
                 <h4 class="text-[13px] font-semibold text-[#12282A]">Hubungi Kami</h4>
                 <p class="mt-2 text-[12px] text-[#6b7a77]">Layanan resmi Satgas PPKS kampus.</p>
-                <a href="{{ route('home') }}#faq"
-                    class="mt-1 inline-block text-[12px] text-[#17665E] hover:underline">Informasi Kontak →</a>
+                <a href="{{ route('faq') }}" class="hover:text-[#17665E]">FAQ</a>
             </div>
         </div>
     </footer>

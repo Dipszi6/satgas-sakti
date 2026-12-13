@@ -5,7 +5,8 @@
     $bergaris = in_array($active, ['beranda', 'informasi'], true);
 @endphp
 
-<header class="border-b border-[#e6ecea] bg-white">
+<header class="sticky top-0 z-40 border-b border-[#e6ecea] bg-white transition-shadow" x-data="{ turun: false }"
+    @scroll.window.passive="turun = window.scrollY > 4" :class="turun ? 'shadow-sm' : ''">
     <nav class="mx-auto flex h-[72px] max-w-[1262px] items-center justify-between px-6 lg:h-[94px]">
 
         <a href="{{ route('home') }}" class="text-[22px] font-semibold text-[#17665E] lg:text-[24px]">Satgas Sakti</a>
@@ -28,7 +29,14 @@
                     @endif
                 </a>
             </li>
-            <li><a href="{{ route('home') }}#faq" class="inline-block pb-1 {{ $link('faq') }}">FAQ</a></li>
+            <li>
+                <a href="{{ route('faq') }}" class="relative inline-block pb-1 {{ $link('faq') }}">
+                    FAQ
+                    @if ($active === 'faq')
+                        <span class="absolute bottom-0 left-0 h-[3px] w-full rounded-full bg-[#17665E]"></span>
+                    @endif
+                </a>
+            </li>
         </ul>
 
         <div class="flex items-center gap-3 lg:gap-4">
