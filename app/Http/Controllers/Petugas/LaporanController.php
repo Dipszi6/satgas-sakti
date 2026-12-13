@@ -16,6 +16,11 @@ use Illuminate\Validation\Rule;
 
 class LaporanController extends Controller
 {
+    private const MIME_PRATINJAU = [
+        'image/jpeg'      => 'jpg',
+        'image/png'       => 'png',
+        'application/pdf' => 'pdf',
+    ];
     public function index(Request $request)
     {
         $filter = $request->validate([
@@ -136,7 +141,7 @@ class LaporanController extends Controller
     public function kirimPesan(Request $request, Laporan $laporan)
     {
         abort_if($laporan->dianonimkan_at, 403, 'Laporan ini sudah dianonimkan.');
-        
+
         $data = $request->validateWithBag('pesan', [
             'pesan' => ['required', 'string', 'max:2000'],
         ]);
@@ -183,4 +188,33 @@ class LaporanController extends Controller
             ['Content-Type' => $bukti->mime, 'X-Content-Type-Options' => 'nosniff']
         );
     }
+
+    public function lihatBukti(Laporan $laporan, LaporanBukti $bukti)
+{
+    abort_unless($bukti->laporan_id === $laporan->id, 404);
+
+    abort_unless(isset(self::MIME_PRATINJAU[$bukti->mime]), 415);
+
+    $disk = Storage::disk('local');
+    abort_unless($disk->exists($bukti->path), 404);
+
+    $isi = Crypt::decryptString($disk->get($bukti->path));
+
+    $sudahDicatat = AuditLog::where('aksi', 'bukti_dilihat')
+        ->where('laporan_id', $laporan->id)
+        ->where('user_id', auth()->id())
+        ->where('created_at', '>=', now()->subMinutes(10))
+        ->exists();
+
+    if (! $sudahDicatat) {
+        AuditLog::catat('bukti_dilihat', $laporan->id);
+    }
+
+    return response($isi, 200, [
+        'Content-Type'           => $bukti->mime,
+        'Content-Disposition'    => 'inline; filename="bukti.'.self::MIME_PRATINJAU[$bukti->mime].'"',
+        'X-Content-Type-Options' => 'nosniff',
+        'Cache-Control'          => 'private, no-store',
+    ]);
+}
 }

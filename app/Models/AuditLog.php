@@ -36,10 +36,11 @@ class AuditLog extends Model
         'sandi_direset'         => 'Mereset kata sandi petugas',
         'pin_direset' => 'Mereset PIN pelacakan',
         'laporan_dianonimkan' => 'Anonimisasi otomatis (retensi)',
+        'bukti_dilihat' => 'Melihat pratinjau bukti',
     ];
 
     public const KELOMPOK = [
-        'laporan' => ['label' => 'Akses & Laporan', 'aksi' => ['laporan_dibuat', 'laporan_dilihat', 'laporan_ditinjau', 'bukti_diunduh', 'pelapor_melengkapi', 'pin_direset']],
+        'laporan' => ['label' => 'Akses & Laporan', 'aksi' => ['laporan_dibuat', 'laporan_dilihat', 'laporan_ditinjau', 'bukti_diunduh', 'pelapor_melengkapi', 'pin_direset', 'bukti_dilihat']],
         'status'     => ['label' => 'Status & Urgensi',  'aksi' => ['status_diubah', 'urgensi_diubah']],
         'komunikasi' => ['label' => 'Catatan & Pesan',   'aksi' => ['catatan_ditambah', 'pesan_dikirim']],
         'artikel'    => ['label' => 'Knowledge Base',    'aksi' => ['artikel_dibuat', 'artikel_diubah', 'artikel_diarsipkan', 'artikel_dipulihkan', 'artikel_dihapus']],

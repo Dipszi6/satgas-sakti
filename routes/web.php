@@ -72,6 +72,9 @@ Route::middleware(['auth', 'role:petugas'])
         Route::post('/laporan/{laporan}/catatan', [PetugasLaporanController::class, 'tambahCatatan'])->name('laporan.catatan');
         Route::post('/laporan/{laporan}/pesan', [PetugasLaporanController::class, 'kirimPesan'])->name('laporan.pesan');
         Route::get('/laporan/{laporan}/bukti/{bukti}', [PetugasLaporanController::class, 'unduhBukti'])->name('laporan.bukti');
+        Route::get('/laporan/{laporan}/bukti/{bukti}/lihat', [PetugasLaporanController::class, 'lihatBukti'])
+            ->middleware('throttle:120,1')
+            ->name('laporan.bukti.lihat');
         Route::post('/laporan/{laporan}/reset-pin', [PetugasLaporanController::class, 'resetPin'])
             ->middleware('throttle:10,1')
             ->name('laporan.reset-pin');

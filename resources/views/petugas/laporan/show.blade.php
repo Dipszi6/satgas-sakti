@@ -161,26 +161,103 @@
                 </section>
             @endunless
 
-            <section class="{{ $kartu }}">
+            <section class="{{ $kartu }}" x-data="{ pratinjau: null }" @keydown.escape.window="pratinjau = null">
                 <h2 class="{{ $judul }}">Bukti Pendukung</h2>
-                @forelse ($laporan->bukti as $b)
-                    <div class="mt-3 flex items-center justify-between gap-3 rounded-lg bg-[#F3F6F5] px-4 py-3">
-                        <div class="min-w-0">
-                            <p class="truncate text-[13px] text-[#12282A]">{{ $b->nama_asli }}</p>
-                            <p class="text-[11px] text-[#6b7a77]">
-                                {{ strtoupper(pathinfo($b->nama_asli, PATHINFO_EXTENSION)) }} ·
-                                {{ number_format($b->ukuran / 1024, 0, ',', '.') }} KB · diunggah
-                                {{ $b->created_at->translatedFormat('d M Y, H:i') }}
-                            </p>
+
+                <div class="mt-3 space-y-3">
+                    @forelse ($laporan->bukti as $b)
+                        @php
+                            $gambar = in_array($b->mime, ['image/jpeg', 'image/png'], true);
+                            $pdf = $b->mime === 'application/pdf';
+                            $lihat = route('petugas.laporan.bukti.lihat', [$laporan, $b]);
+                            $data = ['url' => $lihat, 'nama' => $b->nama_asli, 'tipe' => $gambar ? 'gambar' : 'pdf'];
+                        @endphp
+
+                        <div class="flex flex-wrap items-center gap-4 rounded-lg bg-[#F3F6F5] p-3">
+
+                            {{-- Thumbnail --}}
+                            @if ($gambar || $pdf)
+                                <button type="button" @click="pratinjau = @js($data)"
+                                    aria-label="Pratinjau {{ $b->nama_asli }}"
+                                    class="h-[72px] w-[96px] shrink-0 overflow-hidden rounded-md bg-white ring-1 ring-[#e1e9e7] transition hover:ring-[#17665E]">
+                                    @if ($gambar)
+                                        <img src="{{ $lihat }}" alt="" loading="lazy"
+                                            class="h-full w-full object-cover">
+                                    @else
+                                        <span
+                                            class="flex h-full flex-col items-center justify-center gap-1 text-[#b42318]">
+                                            <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none"
+                                                stroke="currentColor" stroke-width="1.6" stroke-linecap="round"
+                                                stroke-linejoin="round">
+                                                <path d="M6 3h8l4 4v14H6z" />
+                                                <path d="M14 3v4h4" />
+                                            </svg>
+                                            <span class="text-[10px] font-semibold">PDF</span>
+                                        </span>
+                                    @endif
+                                </button>
+                            @endif
+
+                            <div class="min-w-0 flex-1">
+                                <p class="truncate text-[13px] text-[#12282A]">{{ $b->nama_asli }}</p>
+                                <p class="text-[11px] text-[#6b7a77]">
+                                    {{ strtoupper(pathinfo($b->nama_asli, PATHINFO_EXTENSION)) }} ·
+                                    {{ number_format($b->ukuran / 1024, 0, ',', '.') }} KB · diunggah
+                                    {{ $b->created_at->translatedFormat('d M Y, H:i') }}
+                                </p>
+                            </div>
+
+                            <div class="flex shrink-0 gap-2">
+                                @if ($gambar || $pdf)
+                                    <button type="button" @click="pratinjau = @js($data)"
+                                        class="rounded-md bg-[#17665E] px-4 py-1.5 text-[12px] font-medium text-white transition hover:bg-[#0f4f49]">
+                                        Pratinjau
+                                    </button>
+                                @endif
+                                <a href="{{ route('petugas.laporan.bukti', [$laporan, $b]) }}"
+                                    class="rounded-md border border-[#17665E] bg-white px-4 py-1.5 text-[12px] font-medium text-[#17665E] transition hover:bg-[#E4F1EE]">
+                                    Unduh
+                                </a>
+                            </div>
                         </div>
-                        <a href="{{ route('petugas.laporan.bukti', [$laporan, $b]) }}"
-                            class="shrink-0 rounded-md border border-[#17665E] bg-white px-4 py-1.5 text-[12px] font-medium text-[#17665E] transition hover:bg-[#E4F1EE]">
-                            Unduh
-                        </a>
+                    @empty
+                        <p class="text-[13px] text-[#6b7a77]">Pelapor tidak melampirkan bukti.</p>
+                    @endforelse
+                </div>
+
+                {{-- Jendela pratinjau --}}
+                <div x-show="pratinjau" x-cloak
+                    class="fixed inset-0 z-[70] flex items-center justify-center bg-black/60 p-4" role="dialog"
+                    aria-modal="true" aria-label="Pratinjau bukti" @click.self="pratinjau = null">
+                    <div
+                        class="flex max-h-full w-full max-w-[960px] flex-col overflow-hidden rounded-xl bg-white shadow-xl">
+                        <div class="flex items-center justify-between gap-3 border-b border-[#e6ecea] px-4 py-3">
+                            <p class="truncate text-[13px] font-semibold text-[#12282A]"
+                                x-text="pratinjau ? pratinjau.nama : ''"></p>
+                            <button type="button" @click="pratinjau = null" aria-label="Tutup pratinjau"
+                                class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#4b5d5a] hover:bg-[#F3F6F5]">
+                                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round">
+                                    <path d="M6 6l12 12M18 6L6 18" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <div class="min-h-0 flex-1 overflow-auto bg-[#F3F6F5]">
+                            <template x-if="pratinjau && pratinjau.tipe === 'gambar'">
+                                <img :src="pratinjau.url" alt="Pratinjau bukti"
+                                    class="mx-auto max-h-[75vh] w-auto object-contain">
+                            </template>
+                            <template x-if="pratinjau && pratinjau.tipe === 'pdf'">
+                                <iframe :src="pratinjau.url" title="Pratinjau PDF" class="h-[75vh] w-full"></iframe>
+                            </template>
+                        </div>
+
+                        <p class="border-t border-[#e6ecea] px-4 py-2 text-[11px] text-[#6b7a77]">
+                            Berkas tidak tampil? Tutup jendela ini dan gunakan tombol Unduh.
+                        </p>
                     </div>
-                @empty
-                    <p class="mt-3 text-[13px] text-[#6b7a77]">Pelapor tidak melampirkan bukti.</p>
-                @endforelse
+                </div>
             </section>
 
             <section class="{{ $kartu }}">
