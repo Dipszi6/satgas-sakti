@@ -32,6 +32,7 @@
     "APP_DEBUG": "true",
     "APP_LOCALE": "id",
     "APP_TIMEZONE": "Asia/Jakarta",
+    "DB_CONNECTION": "mysql",
     "LOG_CHANNEL": "stderr",
     "SESSION_DRIVER": "database",
     "CACHE_STORE": "database",
